@@ -94,4 +94,4 @@ For the film, I assumed the coated surface stays wet and that the plastic adds a
 
 Santino Viviani · [LinkedIn](https://www.linkedin.com/in/santino-viviani-33233a379/)
 
-I reorganized the code and wrote this documentation with help from an AI assistant (Claude), and reviewed all of it. Code under the MIT license; text, figures and data under CC BY 4.0.
+Code under the MIT license; text, figures and data under CC BY 4.0.
