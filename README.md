@@ -12,7 +12,7 @@ The experiment was part of *Laboratorio 4* (B.Sc. in Physics, Universidad de Bue
 
 ## Setup
 
-![Setup diagram](figures/setup_diagram.png)
+![Setup diagram](figures/setup_diagram_en.png)
 
 A solid copper cylinder with surface area $A = (0.038 \pm 0.001)\ \mathrm{m^2}$ hangs from a thread and is lowered into liquid nitrogen, which boils at $T_{sat} = 77\ \mathrm{K}$. A type K thermocouple is attached to the cylinder, with its reference junction in ice water, and a digital multimeter logs its voltage for 180 s. We did eight runs with the bare surface, one with a single layer of plastic film and one with three layers.
 
