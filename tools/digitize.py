@@ -98,6 +98,19 @@ def digitize_heat_flux(src):
     return out
 
 
+def digitize_average_full_range(src):
+    """heat_flux_stages.png, right panel: averaged curve down to dT = 1e-3 K.
+
+    Black curve drawn over the coloured regime shading.
+    dT = 1e-3, 1e2 K -> cols 717, 1287 ; q = 1e5, 1e0 W/m2 -> rows 20, 464
+    """
+    img = load(src)
+    cols, rows = trace(mask_color(img, "black"), (719, 1330), (22, 462))
+    dT = log(cols, 717, 1287, 1e-3, 1e2)
+    q = log(rows, 20, 464, 1e5, 1e0)
+    return np.column_stack([dT, q])
+
+
 def main(src_dir, out_dir):
     src_dir, out_dir = Path(src_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -110,6 +123,9 @@ def main(src_dir, out_dir):
     for name, arr in digitize_heat_flux(src_dir / "surface_film_comparison.png").items():
         np.savetxt(out_dir / f"heat_flux_{name}.csv", arr, delimiter=",",
                    fmt="%.5g", header=note + "deltaT_K,heat_flux_W_per_m2", comments="")
+    arr = digitize_average_full_range(src_dir / "heat_flux_stages.png")
+    np.savetxt(out_dir / "heat_flux_natural_average_full_range.csv", arr, delimiter=",",
+               fmt="%.5g", header=note + "deltaT_K,heat_flux_W_per_m2", comments="")
     print("written to", out_dir)
 
 

@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hang,small,labelfont=bf,up]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\graphicspath{{../figures/}}
+\linespread{1.05}
+
+\title{\textbf{Leidenfrost effect in the cooling of copper in liquid nitrogen}}
+\author{Santino Viviani and Lucas Virzi\\[1mm]
+\small Laboratorio 4 --- B.Sc. in Physics, FCEN, Universidad de Buenos Aires}
+\date{September 2024 \quad\textbullet\quad revised version, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We studied experimentally how a solid copper cylinder cools when immersed in liquid nitrogen. From the temperature of the cylinder as a function of time we computed the heat flux per unit area as a function of the temperature difference with the bath, $\Delta T = T - T_\text{sat}$, and identified the heat-transfer regimes: film boiling (the Leidenfrost regime), transition boiling, nucleate boiling and natural convection. In the average of eight runs, the Leidenfrost point is at $\Delta T \approx \SI{39}{K}$ and the peak heat flux at $\Delta T \approx \SI{21}{K}$. Covering the surface with plastic film removes the minimum associated with the vapour film, and the heat flux between 30 and \SI{100}{K} increases by a factor of 2 to 6: the coating speeds up cooling. The results show that the state of the surface controls the stability of the vapour film.
+\end{abstract}
+
+\paragraph{About this version.} This report is a 2026 revision of the original 2024 report, which is kept in the repository under \nolinkurl{report/original_2024/} (in Spanish). The raw data were not preserved; the values quoted here were read from the digitized curves of the original figures. Three points were corrected with respect to the original: (i) the high-$\Delta T$ stage had been attributed to radiation, which turns out to be negligible (section~\ref{sec:radiation}); (ii) the original concluded that the plastic film reduced the heat flux, while the measurements themselves show that it increases it in the Leidenfrost range (section~\ref{sec:film}); (iii) the temperatures of each regime are now taken from the averaged curve. Section~\ref{sec:model} summarizes a model added in 2026. A Spanish version of this report is available in \nolinkurl{report/informe.pdf}.
+
+\section{Introduction}
+
+When a solid at a temperature far above the boiling point of a liquid is immersed in it, a vapour layer can form around the solid and insulate it thermally: this is the Leidenfrost effect~\cite{curzon1978}. During cooling, for example when an object at room temperature is immersed in liquid nitrogen at \SI{77}{K}, heat transfer goes through the following regimes (in brackets, the colour used for each one in figure~\ref{fig:regimes}):
+
+\begin{enumerate}
+  \item \textbf{Film boiling} (green and blue). A continuous vapour layer surrounds the solid. Since vapour is a poor heat conductor, cooling is slow. This is the Leidenfrost regime.
+  \item \textbf{Leidenfrost point} (border between blue and red). As the temperature drops, the film becomes unstable and the heat flux goes through a minimum.
+  \item \textbf{Transition boiling} (red). The film breaks up and the liquid starts wetting the surface; the heat flux rises quickly up to a maximum.
+  \item \textbf{Nucleate boiling} (orange and yellow). Bubbles form on the surface; the heat flux decreases as the temperature difference decreases.
+  \item \textbf{Natural convection} (violet). Without bubbles, heat is carried away by the motion of the liquid.
+\end{enumerate}
+
+In the classic boiling curve~\cite{curzon1978} these stages are numbered from I (natural convection) to VI; during cooling they are traversed in reverse order.
+
+The heat flux from the solid to the liquid can be obtained from the rate of change of its temperature, assuming the solid has a uniform temperature (lumped-capacitance model, reasonable for copper because of its high thermal conductivity):
+\begin{equation}
+  \frac{\dot Q}{A} = -\frac{n\,C_p(T)}{A}\,\frac{dT}{dt},
+  \label{eq:flux}
+\end{equation}
+where $n$ is the number of moles of the solid, $A$ its surface area and $C_p(T)$ its molar heat capacity.
+
+For copper between 77 and \SI{300}{K}, $C_p$ was approximated with an Einstein model~\cite{zemansky1981} whose Einstein temperature depends on $T$:
+\begin{equation}
+  C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2 \frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},
+  \qquad \Theta_E = a\,\Theta_D + b\,T + c,
+  \label{eq:cp}
+\end{equation}
+with $\Theta_D = \SI{315}{K}$ (Debye temperature of copper), $a = 0.77$, $b = 0.26$ and $c = \SI{9.17}{K}$.
+
+The goal was to reconstruct the boiling curve of the copper--liquid nitrogen system, identify its regimes and study how it changes when the surface is modified with plastic film.
+
+\section{Experimental setup}
+
+We used a solid copper cylinder with total surface area $A = (0.038 \pm 0.001)\,\si{m^2}$, hung from a thread so it could be lowered into liquid nitrogen (figure~\ref{fig:setup}), following the procedure of~\cite{listerman1986}.
+
+The temperature was measured with a type K thermocouple attached to the cylinder, with its reference junction in an ice-water bath at \SI{273}{K}. The thermocouple voltage, of the order of millivolts, was recorded as a function of time with an Agilent digital multimeter connected to a PC, for \SI{180}{s} per run, and converted to temperature with the thermocouple's calibration polynomial.
+
+We made eight runs with the bare copper surface. Then the cylinder was covered with plastic film and two more runs were made: one with a single layer and one with three layers.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{setup_diagram_en.png}
+  \caption{Setup. The copper cylinder (Cu) hangs from a thread inside the liquid nitrogen. The thermocouple connects the cylinder with the reference junction in ice water; the multimeter records the voltage and sends it to the PC.}
+  \label{fig:setup}
+\end{figure}
+
+\section{Results and discussion}
+
+\subsection{Cooling curve}
+
+For each run we computed $T(t)$ and its derivative. Before differentiating, $T(t)$ was smoothed with a moving average so that the numerical derivative would not be dominated by noise. Figure~\ref{fig:Tt} shows one run: while the cylinder is covered by the vapour film it cools slowly (about $-0.7$\,K/s), and when the film collapses the cooling rate jumps to about $-4$\,K/s. In this run the collapse happens at $\Delta T \approx \SI{90}{K}$, above the value of the averaged curve, which shows the variability between runs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{temperature_vs_time_en.png}
+  \caption{Temperature $T(t)$ (top) and its derivative $dT/dt$ (bottom) during the cooling of one run, redrawn from the digitized curve. The dip in the derivative corresponds to the collapse of the vapour film.}
+  \label{fig:Tt}
+\end{figure}
+
+\subsection{Boiling curve and regimes}
+
+Using equations~\eqref{eq:flux} and~\eqref{eq:cp} we computed the heat flux as a function of $\Delta T$ for each run and their average (figure~\ref{fig:regimes}). Following the cooling (from right to left in the plot), we identify (in brackets, the colour of the corresponding region in the figure):
+
+\begin{itemize}
+  \item \textbf{Film boiling} (green and blue; $\Delta T \gtrsim \SI{40}{K}$): the heat flux decreases slowly as the cylinder cools.
+  \item \textbf{Leidenfrost point} (near the border between blue and red; $\Delta T \approx \SI{39}{K}$): minimum heat flux, $q \approx \SI{3e3}{W/m^2}$.
+  \item \textbf{Transition boiling} (red; 21--\SI{39}{K}): the heat flux rises quickly.
+  \item \textbf{Peak heat flux} (near the border between red and orange; $\Delta T \approx \SI{21}{K}$): $q \approx \SI{1.1e4}{W/m^2}$.
+  \item \textbf{Nucleate boiling} (orange and yellow; $\Delta T \lesssim \SI{21}{K}$): the heat flux decreases as $\Delta T$ decreases.
+  \item \textbf{Natural convection} (violet): the cylinder reaches the bath temperature.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{boiling_regimes_en.png}
+  \caption{Heat flux $\dot Q/A$ as a function of $\Delta T = T - T_\text{sat}$, average of the eight runs with the bare surface, with the region of each regime shaded (I violet, II yellow, III orange, IV red, V blue, VI green). Redrawn from the digitized curve of the original figure.}
+  \label{fig:regimes}
+\end{figure}
+
+The sequence of regimes agrees qualitatively with the classic boiling curve~\cite{curzon1978}. Since the media are different, the comparison focuses on the presence and order of the regimes rather than on the numerical values.
+
+\subsection{Radiation is negligible}
+\label{sec:radiation}
+
+The original report attributed the highest-$\Delta T$ stage to thermal radiation. However, even an ideal black body at \SI{300}{K} facing surroundings at \SI{77}{K} emits at most $\sigma(T^4 - T_\text{sat}^4) \approx \SI{460}{W/m^2}$, about 3\,\% of the heat flux measured at the start of the cooling ($\sim\SI{1.6e4}{W/m^2}$); copper, with an emissivity much lower than 1, emits even less. That stage is therefore part of film boiling, where the heat flux grows with $\Delta T$.
+
+\subsection{Effect of the surface}
+\label{sec:film}
+
+Figure~\ref{fig:film} compares the bare surface with the coated ones. With one layer of film the minimum of the bare surface disappears, the heat flux between 30 and \SI{100}{K} is 5 to 6 times higher, and the peak moves to $\Delta T \approx \SI{65}{K}$. With three layers the effect is weaker (about a factor of 2) but goes in the same direction. Below $\Delta T \approx \SI{15}{K}$ the bare surface transfers more heat.
+
+Our interpretation is that plastic is a poor heat conductor, so its outer surface stays much colder than the copper. That cold surface cannot sustain the vapour film: the liquid wets it earlier and boiling becomes efficient while the copper is still warm. The coating therefore \emph{speeds up} cooling in the Leidenfrost range, contrary to what the original version of this report concluded.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{measured_boiling_curves.png}
+  \caption{Heat flux as a function of $\Delta T$. Blue: average with the bare surface. Orange: one layer of plastic film. Teal: three layers.}
+  \label{fig:film}
+\end{figure}
+
+\section{Complementary analysis: boiling model (2026)}
+\label{sec:model}
+
+The boiling curve of liquid nitrogen was built from standard correlations~\cite{incropera}: Rohsenow for nucleate boiling, Zuber for the maximum and minimum heat flux and Bromley for film boiling, with nitrogen properties from CoolProp~\cite{coolprop}. The code and the full analysis are in the repository (\nolinkurl{src/cooling_model.py} and \nolinkurl{notebooks/simulation.ipynb}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{model_vs_measured_boiling_curve.png}
+  \caption{Boiling curve from the model (black) and measured (blue). The grey band covers cylinder diameters between 1 and \SI{4}{cm}.}
+  \label{fig:model}
+\end{figure}
+
+\begin{itemize}
+  \item In film boiling ($\Delta T \gtrsim \SI{100}{K}$) the model agrees with the measurement within a factor of $\sim 1.5$, with no fitted parameters (figure~\ref{fig:model}).
+  \item The measured peak is about 15 times lower than predicted ($\SI{1.6e5}{W/m^2}$). Applying the same smoothing used in the analysis to a simulated $T(t)$, a \SI{10}{s} window lowers the recovered peak by about a factor of 4 and shifts it to higher $\Delta T$. Smoothing explains part of the difference; the rest is probably due to the response time of the thermocouple and to temperature gradients inside the cylinder, which were not quantified.
+  \item The effect of the film is reproduced by assuming that the coated surface stays wet and that the coating adds a thermal resistance in series. For one layer, $R_c \approx \SI{2e-3}{m^2K/W}$ fits the curve between 1 and \SI{55}{K} within 20\,\%. That value suggests that the gas trapped between the film and the copper dominates (an interpretation, not a measurement).
+\end{itemize}
+
+\section{Conclusions}
+
+We reconstructed the boiling curve of the copper--liquid nitrogen system from its cooling curve and identified its regimes, with the Leidenfrost point at $\Delta T \approx \SI{39}{K}$ and the peak heat flux at $\Delta T \approx \SI{21}{K}$. Radiation is negligible over the whole range. Covering the surface with plastic film removes the stable vapour film and increases the heat flux by a factor of 2 to 6 in the Leidenfrost range, that is, it speeds up cooling: the state of the surface controls the phenomenon. A model based on correlations from the literature reproduces film boiling and shows that, to measure the peak heat flux correctly, data must be acquired fast and smoothed with windows shorter than the transition.
+
+\begin{thebibliography}{9}
+\bibitem{curzon1978} F. L. Curzon, \emph{The Leidenfrost phenomenon}, Am. J. Phys. \textbf{46}, 825 (1978).
+\bibitem{listerman1986} T. W. Listerman, T. A. Boshinski and L. F. Knese, \emph{Cooling by immersion in liquid nitrogen}, Am. J. Phys. \textbf{54}, 554 (1986).
+\bibitem{zemansky1981} M. W. Zemansky and R. H. Dittman, \emph{Heat and Thermodynamics}, 6th ed., McGraw-Hill (1981).
+\bibitem{incropera} F. P. Incropera, D. P. DeWitt, T. L. Bergman and A. S. Lavine, \emph{Fundamentals of Heat and Mass Transfer}, Wiley, ch. 10.
+\bibitem{coolprop} I. H. Bell, J. Wronski, S. Quoilin and V. Lemort, Ind. Eng. Chem. Res. \textbf{53}, 2498 (2014).
+\end{thebibliography}
+
+\end{document}

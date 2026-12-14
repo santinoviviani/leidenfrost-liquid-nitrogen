@@ -30,18 +30,18 @@ with $\Theta_D = 315\ \mathrm{K}$, $a = 0.77$, $b = 0.26$ and $c = 9.17\ \mathrm
 
 ## Results
 
-![Temperature and its derivative vs time for one run](figures/temperature_and_derivative.png)
+![Temperature and its derivative vs time for one run](figures/temperature_vs_time_en.png)
 
 In a single run, the cylinder cools at about $0.7\ \mathrm{K/s}$ while the gas layer surrounds it, and at about $4\ \mathrm{K/s}$ once the layer collapses. In this run the collapse happens at $\Delta T = T - T_{sat} \approx 90\ \mathrm{K}$, higher than in the average below; the runs vary quite a bit.
 
-![Heat flux vs ΔT: individual runs and their average, with the regimes shaded](figures/heat_flux_stages.png)
+![Averaged boiling curve with the heat-transfer regimes shaded](figures/boiling_regimes_en.png)
 
-Averaging the eight runs and plotting $\dot Q/A$ against $\Delta T$ gives the boiling curve. Reading it from right to left, which is the order in which things happen as the cylinder cools:
+Averaging the eight runs and plotting $\dot Q/A$ against $\Delta T$ gives the boiling curve. Reading it from right to left, which is the order in which things happen as the cylinder cools (the colours are the shaded regions of the figure):
 
-- Above about 40 K the cylinder is in film boiling. The gas layer covers it and the heat flux drops slowly.
-- At $\Delta T \approx 39\ \mathrm{K}$ the heat flux reaches its minimum, about $3 \times 10^3\ \mathrm{W/m^2}$. This is the Leidenfrost point, where the layer becomes unstable.
-- Between 39 and 21 K the layer breaks up and the liquid starts touching the copper. The heat flux climbs fast and peaks at about $1.1 \times 10^4\ \mathrm{W/m^2}$ at $\Delta T \approx 21\ \mathrm{K}$.
-- Below that comes nucleate boiling, with bubbles forming on the surface, and finally plain convection as the cylinder reaches the bath temperature.
+- Above about 40 K the cylinder is in film boiling (green and blue). The gas layer covers it and the heat flux drops slowly.
+- At $\Delta T \approx 39\ \mathrm{K}$ the heat flux reaches its minimum, about $3 \times 10^3\ \mathrm{W/m^2}$. This is the Leidenfrost point, where the layer becomes unstable, close to the border between blue and red.
+- Between 39 and 21 K the layer breaks up and the liquid starts touching the copper (transition boiling, red). The heat flux climbs fast and peaks at about $1.1 \times 10^4\ \mathrm{W/m^2}$ at $\Delta T \approx 21\ \mathrm{K}$.
+- Below that comes nucleate boiling, with bubbles forming on the surface (orange and yellow), and finally natural convection (violet) as the cylinder reaches the bath temperature.
 
 ### Plastic film
 
@@ -53,7 +53,7 @@ Our explanation is that plastic is a poor conductor, so its outer face stays muc
 
 The raw data were lost, so I digitized the curves from the report figures ([`tools/digitize.py`](tools/digitize.py), output in [`data/digitized`](data/digitized)). Every number on this page comes from those curves, with the precision the images allow.
 
-Going over the data again, two conclusions of the original report did not hold up. We had attributed the high-temperature end of the curve to thermal radiation, but even a perfect black body at 300 K facing the bath radiates at most $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, about 3% of what we measured; that part is simply film boiling. We had also written that the film *reduced* the heat flux, when our own figure shows the opposite. The temperatures of each regime now come from the averaged curve instead of the original text. The [revised report](report/informe.pdf) (in Spanish, with an English abstract) includes these corrections.
+Going over the data again, two conclusions of the original report did not hold up. We had attributed the high-temperature end of the curve to thermal radiation, but even a perfect black body at 300 K facing the bath radiates at most $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, about 3% of what we measured; that part is simply film boiling. We had also written that the film *reduced* the heat flux, when our own figure shows the opposite. The temperatures of each regime now come from the averaged curve instead of the original text. The revised report, in [English](report/report_en.pdf) and [Spanish](report/informe.pdf), includes these corrections; the [original 2024 report](report/original_2024/informe_original_2024.pdf) is kept for reference.
 
 ### A model to compare against
 

@@ -27,20 +27,18 @@
 \noindent Se estudió experimentalmente el enfriamiento de un cilindro macizo de cobre sumergido en nitrógeno líquido. A partir de la temperatura del cilindro en función del tiempo se calculó el flujo de calor por unidad de área en función de la diferencia de temperatura con el baño, $\Delta T = T - T_\text{sat}$, y se identificaron los regímenes de transferencia de calor: ebullición en película (régimen de Leidenfrost), ebullición de transición, ebullición nucleada y convección natural. En el promedio de ocho corridas, el punto de Leidenfrost se ubica en $\Delta T \approx \SI{39}{K}$ y el máximo del flujo de calor en $\Delta T \approx \SI{21}{K}$. Al cubrir la superficie con film plástico desaparece el mínimo asociado a la película de vapor y el flujo de calor entre 30 y \SI{100}{K} aumenta entre 2 y 6 veces: el recubrimiento acelera el enfriamiento. Los resultados muestran que el estado de la superficie controla la estabilidad de la película de vapor.
 \end{abstract}
 
-\paragraph{Abstract (English).} We measured how a solid copper cylinder cools in liquid nitrogen and computed the surface heat flux from its cooling rate. The resulting boiling curve shows film boiling (the Leidenfrost regime), transition and nucleate boiling, and natural convection. Averaged over eight runs, the Leidenfrost point is at $\Delta T \approx \SI{39}{K}$ and the peak heat flux at $\Delta T \approx \SI{21}{K}$. Covering the surface with plastic film removes the vapour-film minimum and raises the heat flux 2--6 times between 30 and \SI{100}{K}: the coating speeds up cooling.
-
-\paragraph{Nota sobre esta versión.} Este informe es una revisión, hecha en 2026, del informe original de 2024. Los datos crudos no se conservaron; las cifras citadas se leyeron de las curvas digitalizadas de las figuras originales. Respecto del original se corrigieron tres puntos: (i) la etapa de $\Delta T$ alto se atribuía a la radiación, que resulta despreciable (sección~\ref{sec:radiacion}); (ii) se concluía que el film plástico disminuía el flujo de calor, mientras que las propias mediciones muestran que lo aumenta en el rango de Leidenfrost (sección~\ref{sec:film}); (iii) las temperaturas de cada régimen ahora se toman de la curva promedio. La sección~\ref{sec:modelo} resume un modelo agregado en 2026.
+\paragraph{Nota sobre esta versión.} Este informe es una revisión, hecha en 2026, del informe original de 2024. Los datos crudos no se conservaron; las cifras citadas se leyeron de las curvas digitalizadas de las figuras originales. Respecto del original se corrigieron tres puntos: (i) la etapa de $\Delta T$ alto se atribuía a la radiación, que resulta despreciable (sección~\ref{sec:radiacion}); (ii) se concluía que el film plástico disminuía el flujo de calor, mientras que las propias mediciones muestran que lo aumenta en el rango de Leidenfrost (sección~\ref{sec:film}); (iii) las temperaturas de cada régimen ahora se toman de la curva promedio. La sección~\ref{sec:modelo} resume un modelo agregado en 2026. El informe original se conserva en el repositorio, en \nolinkurl{report/original_2024/}, y hay una versión en inglés de este informe en \nolinkurl{report/report_en.pdf}.
 
 \section{Introducción}
 
-Cuando un sólido a una temperatura muy superior a la de ebullición de un líquido se sumerge en él, puede formarse una capa de vapor que lo rodea y lo aísla térmicamente: es el efecto Leidenfrost~\cite{curzon1978}. En un enfriamiento, como el de un objeto a temperatura ambiente sumergido en nitrógeno líquido a \SI{77}{K}, la transferencia de calor recorre los siguientes regímenes:
+Cuando un sólido a una temperatura muy superior a la de ebullición de un líquido se sumerge en él, puede formarse una capa de vapor que lo rodea y lo aísla térmicamente: es el efecto Leidenfrost~\cite{curzon1978}. En un enfriamiento, como el de un objeto a temperatura ambiente sumergido en nitrógeno líquido a \SI{77}{K}, la transferencia de calor recorre los siguientes regímenes (entre paréntesis, el color con que se marca cada uno en la figura~\ref{fig:etapas}):
 
 \begin{enumerate}
-  \item \textbf{Ebullición en película.} Una capa de vapor continua envuelve al sólido. Como el vapor conduce mal el calor, el enfriamiento es lento. Es el régimen de Leidenfrost.
-  \item \textbf{Punto de Leidenfrost.} Al bajar la temperatura, la película se vuelve inestable; el flujo de calor pasa por un mínimo.
-  \item \textbf{Ebullición de transición.} La película se rompe y el líquido empieza a mojar la superficie; el flujo de calor aumenta rápidamente hasta un máximo.
-  \item \textbf{Ebullición nucleada.} Se forman burbujas en la superficie; el flujo de calor disminuye a medida que baja la diferencia de temperatura.
-  \item \textbf{Convección natural.} Sin burbujas, el calor se transfiere por el movimiento del líquido.
+  \item \textbf{Ebullición en película} (verde y azul). Una capa de vapor continua envuelve al sólido. Como el vapor conduce mal el calor, el enfriamiento es lento. Es el régimen de Leidenfrost.
+  \item \textbf{Punto de Leidenfrost} (límite entre azul y rojo). Al bajar la temperatura, la película se vuelve inestable; el flujo de calor pasa por un mínimo.
+  \item \textbf{Ebullición de transición} (rojo). La película se rompe y el líquido empieza a mojar la superficie; el flujo de calor aumenta rápidamente hasta un máximo.
+  \item \textbf{Ebullición nucleada} (naranja y amarillo). Se forman burbujas en la superficie; el flujo de calor disminuye a medida que baja la diferencia de temperatura.
+  \item \textbf{Convección natural} (violeta). Sin burbujas, el calor se transfiere por el movimiento del líquido.
 \end{enumerate}
 
 En la curva clásica de ebullición~\cite{curzon1978} estas etapas se numeran de I (convección natural) a VI; en un enfriamiento se recorren en orden inverso.
@@ -92,20 +90,21 @@ Para cada corrida se calculó $T(t)$ y su derivada. Antes de derivar se suavizó
 
 \subsection{Curva de ebullición y regímenes}
 
-Con las ecuaciones~\eqref{eq:flujo} y~\eqref{eq:cp} se calculó el flujo de calor en función de $\Delta T$ para cada corrida y su promedio (figura~\ref{fig:etapas}). Siguiendo el enfriamiento (de derecha a izquierda en el gráfico) se identifican:
+Con las ecuaciones~\eqref{eq:flujo} y~\eqref{eq:cp} se calculó el flujo de calor en función de $\Delta T$ para cada corrida y su promedio (figura~\ref{fig:etapas}). Siguiendo el enfriamiento (de derecha a izquierda en el gráfico) se identifican (entre paréntesis, el color de la región correspondiente en la figura):
 
 \begin{itemize}
-  \item \textbf{Ebullición en película} ($\Delta T \gtrsim \SI{40}{K}$): el flujo de calor disminuye lentamente a medida que el cilindro se enfría.
-  \item \textbf{Punto de Leidenfrost} ($\Delta T \approx \SI{39}{K}$): mínimo del flujo de calor, $q \approx \SI{3e3}{W/m^2}$.
-  \item \textbf{Ebullición de transición} (21--\SI{39}{K}): el flujo de calor aumenta rápidamente.
-  \item \textbf{Máximo del flujo de calor} ($\Delta T \approx \SI{21}{K}$): $q \approx \SI{1,1e4}{W/m^2}$.
-  \item \textbf{Ebullición nucleada y convección natural} ($\Delta T \lesssim \SI{21}{K}$): el flujo de calor disminuye hasta que el cilindro alcanza la temperatura del baño.
+  \item \textbf{Ebullición en película} (verde y azul; $\Delta T \gtrsim \SI{40}{K}$): el flujo de calor disminuye lentamente a medida que el cilindro se enfría.
+  \item \textbf{Punto de Leidenfrost} (cerca del límite entre azul y rojo; $\Delta T \approx \SI{39}{K}$): mínimo del flujo de calor, $q \approx \SI{3e3}{W/m^2}$.
+  \item \textbf{Ebullición de transición} (rojo; 21--\SI{39}{K}): el flujo de calor aumenta rápidamente.
+  \item \textbf{Máximo del flujo de calor} (cerca del límite entre rojo y naranja; $\Delta T \approx \SI{21}{K}$): $q \approx \SI{1,1e4}{W/m^2}$.
+  \item \textbf{Ebullición nucleada} (naranja y amarillo; $\Delta T \lesssim \SI{21}{K}$): el flujo de calor disminuye a medida que baja $\Delta T$.
+  \item \textbf{Convección natural} (violeta): el cilindro llega a la temperatura del baño.
 \end{itemize}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{heat_flux_stages.png}
-  \caption{Flujo de calor $\dot Q/A$ en función de $\Delta T = T - T_\text{sat}$. Izquierda: las ocho corridas con superficie natural. Derecha: promedio, con las regiones de cada régimen sombreadas.}
+  \caption{Flujo de calor $\dot Q/A$ en función de $\Delta T = T - T_\text{sat}$. Izquierda: las ocho corridas con superficie natural. Derecha: promedio, con las regiones de cada régimen sombreadas (I violeta, II amarillo, III naranja, IV rojo, V azul, VI verde).}
   \label{fig:etapas}
 \end{figure}
 

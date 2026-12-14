@@ -36,12 +36,12 @@ En una corrida, el cilindro se enfría a unos $0.7\ \mathrm{K/s}$ mientras lo ro
 
 ![Flujo de calor en función de ΔT: corridas individuales y promedio, con los regímenes sombreados](figures/heat_flux_stages.png)
 
-Promediando las ocho corridas y graficando $\dot Q/A$ en función de $\Delta T$ se obtiene la curva de ebullición. Leída de derecha a izquierda, que es el orden en que pasan las cosas a medida que el cilindro se enfría:
+Promediando las ocho corridas y graficando $\dot Q/A$ en función de $\Delta T$ se obtiene la curva de ebullición. Leída de derecha a izquierda, que es el orden en que pasan las cosas a medida que el cilindro se enfría (los colores son las regiones sombreadas de la figura):
 
-- Por encima de unos 40 K el cilindro está en ebullición en película. La capa de gas lo cubre y el flujo de calor baja de a poco.
-- En $\Delta T \approx 39\ \mathrm{K}$ el flujo de calor llega a su mínimo, unos $3 \times 10^3\ \mathrm{W/m^2}$. Es el punto de Leidenfrost, donde la capa se vuelve inestable.
-- Entre 39 y 21 K la capa se rompe y el líquido empieza a tocar el cobre. El flujo de calor sube rápido y llega a un máximo de unos $1.1 \times 10^4\ \mathrm{W/m^2}$ en $\Delta T \approx 21\ \mathrm{K}$.
-- Más abajo viene la ebullición nucleada, con burbujas que se forman sobre la superficie, y por último convección, hasta que el cilindro llega a la temperatura del baño.
+- Por encima de unos 40 K el cilindro está en ebullición en película (verde y azul). La capa de gas lo cubre y el flujo de calor baja de a poco.
+- En $\Delta T \approx 39\ \mathrm{K}$ el flujo de calor llega a su mínimo, unos $3 \times 10^3\ \mathrm{W/m^2}$. Es el punto de Leidenfrost, donde la capa se vuelve inestable, cerca del límite entre el azul y el rojo.
+- Entre 39 y 21 K la capa se rompe y el líquido empieza a tocar el cobre (ebullición de transición, rojo). El flujo de calor sube rápido y llega a un máximo de unos $1.1 \times 10^4\ \mathrm{W/m^2}$ en $\Delta T \approx 21\ \mathrm{K}$.
+- Más abajo viene la ebullición nucleada, con burbujas que se forman sobre la superficie (naranja y amarillo), y por último convección natural (violeta), hasta que el cilindro llega a la temperatura del baño.
 
 ### Film plástico
 
@@ -53,7 +53,7 @@ Nuestra explicación es que el plástico conduce mal el calor, así que su cara 
 
 Los datos crudos se perdieron, así que digitalicé las curvas de las figuras del informe ([`tools/digitize.py`](tools/digitize.py), resultados en [`data/digitized`](data/digitized)). Todos los números de esta página salen de esas curvas, con la precisión que permiten las imágenes.
 
-Al revisar los datos, dos conclusiones del informe original no se sostuvieron. Habíamos atribuido el extremo de temperatura alta de la curva a la radiación térmica, pero incluso un cuerpo negro ideal a 300 K frente al baño emite como mucho $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, alrededor del 3 % de lo que medimos; esa parte es simplemente ebullición en película. También habíamos escrito que el film *reducía* el flujo de calor, cuando nuestra propia figura muestra lo contrario. Además, las temperaturas de cada régimen ahora salen de la curva promedio y no del texto original. El [informe revisado](report/informe.pdf) incluye estas correcciones.
+Al revisar los datos, dos conclusiones del informe original no se sostuvieron. Habíamos atribuido el extremo de temperatura alta de la curva a la radiación térmica, pero incluso un cuerpo negro ideal a 300 K frente al baño emite como mucho $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, alrededor del 3 % de lo que medimos; esa parte es simplemente ebullición en película. También habíamos escrito que el film *reducía* el flujo de calor, cuando nuestra propia figura muestra lo contrario. Además, las temperaturas de cada régimen ahora salen de la curva promedio y no del texto original. El informe revisado, en [español](report/informe.pdf) y en [inglés](report/report_en.pdf), incluye estas correcciones; el [informe original de 2024](report/original_2024/informe_original_2024.pdf) queda como referencia.
 
 ### Un modelo para comparar
 

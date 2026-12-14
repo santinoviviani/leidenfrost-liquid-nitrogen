@@ -1,0 +1,249 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc} %Tildes
+\usepackage[spanish]{babel} %Traduce nombres coo abstract, sección, etc.. 
+\usepackage{hyperref}
+\addto\captionsspanish{ 
+        \def\contentsname{\'Indice}
+        \def\bibname{Referencias}
+        \def\tablename{Tabla}
+        \def\abstractname{Resumen}
+        }
+        
+\usepackage[T1]{fontenc} 
+\linespread{1.05} 
+\usepackage[hmarginratio=1:1,top=32mm,columnsep=20pt]{geometry} 
+\usepackage{abstract}
+\usepackage[hang, small,labelfont=bf,up]{caption} % Pies de figura/table customizados 
+\usepackage{graphicx} % Para insertar Figuras
+\usepackage{subfigure}
+%Para hacer una figura compuesta por varias subfiguras. 
+\usepackage{float} % Necesario para tablas y figuras en el formato multicolumn - el comando [H] especifica que la figura debe ser incluida en el lugar en el que está en el código. (e.g. \begin{table}[H])
+\usepackage{booktabs} %Paquete para hacer tablas: https://nhigham.com/2019/11/19/better-latex-tables-with-booktabs/ 
+
+\usepackage[hidelinks]{hyperref} % Genera hiperlinks cuando usamos las referencias o citas, o hacia links externos. 
+\usepackage{amssymb} % Define algunos símbolos matemáticos (consultar cuáles en https://milde.users.sourceforge.net/LUCR/Math/mathpackages/amssymb-symbols.pdf)
+\usepackage{amsmath} %Necesario para algunas expresiones matemáticas, como ecuaciones alineadas
+
+\usepackage{multicol} %Para usar multiples columnas 
+
+\renewcommand{\abstractnamefont}{\normalfont\bfseries} %Define el formato del titulo del abstract
+\renewcommand{\abstracttextfont}{\normalfont\small\itshape} %Define el formato del abstract 
+
+
+
+
+\title{\vspace{-15mm}\fontsize{20pt}{10pt}\textbf{Estudio del efecto Leidenfrost en nitrógeno líquido}}
+
+\author{
+\large
+\textsc{Santino Viviani, Lucas Virzi}\\[2mm] 
+\normalsize Grupo  8\\ 
+\date{Septiembre 2024}
+\small
+}
+
+
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+Se llevó a cabo un estudio experimental sobre el efecto Leidenfrost durante el proceso de enfriamiento en nitrógeno líquido de un cilindro de cobre, analizando la influencia del estado superficial. A partir de las curvas de temperatura $T(t)$, se calculó el flujo de calor $\frac{\dot{Q}} {A}$ en función de $\Delta T = T - T_{SAT}$, identificando las seis etapas características del fenómeno. Al cubrir la superficie con una película plástica, se observó una atenuación de la etapa de Leidenfrost, una disminución en el flujo térmico global y un desplazamiento en la evolución temporal de las distintas etapas. Los resultados indican que las propiedades de la superficie tienen un impacto significativo en la estabilidad de la capa de vapor y en la dinámica general de transferencia de calor en condiciones criogénicas.
+\end{abstract}
+
+%\begin{multicols}{2}
+\raggedcolumns
+
+\section{Introducción}
+
+El Efecto Leidenfrost es un fenómeno termodinámico que se presenta cuando un cuerpo sólido, a una temperatura considerablemente superior a la de ebullición o saturación de un líquido, es sumergido en él. En estas condiciones, se genera una capa de vapor alrededor del sólido, la cual actúa como un aislante térmico, ralentizando la transferencia de calor y alterando significativamente el proceso de enfriamiento.
+
+Este fenómeno se caracteriza por seis etapas sucesivas de transferencia de calor, como se observa en la Figura \ref{Leidenpaper} para un alambre de platino sumergido en agua.
+
+\begin{enumerate} 
+    \item Convección natural: El calor transferido es moderado. El líquido se calienta localmente, disminuye su densidad, y asciende, siendo reemplazado por líquido más frío.
+
+\item Ebullición nucleada(II): A mayores flujos de calor, se generan burbujas de vapor que colapsan al entrar en contacto con regiones más frías del líquido.
+
+\item Ebullición nucleada con burbujas que alcanzan la superficie(III): Las burbujas de vapor logran llegar a la superficie del líquido.
+
+\item Formación de una capa de vapor inestable(IV): Las burbujas se coalescen formando una delgada capa de vapor alrededor del sólido. Debido a su baja conductividad térmica, esta capa actúa como aislante, disminuyendo significativamente la transferencia de calor. Esta etapa corresponde al efecto Leidenfrost.
+
+\item Capa de vapor estable(V): La capa de vapor se estabiliza, envolviendo completamente al sólido y manteniendo un flujo de calor aproximadamente constante.
+
+\item Transferencia de calor por radiación(VI): A temperaturas elevadas, la radiación térmica atravesando la capa de vapor se vuelve relevante, incrementando nuevamente la transferencia de calor.
+\end{enumerate}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{image.png}
+    \caption{Curva característica del flujo de calor por unidad de área, $\frac{\dot{Q}} {A}$, en función del incremento de temperatura, \( \Delta T = T - T_{SAT} \), que ilustra las diferentes etapas de transferencia de calor durante el fenómeno de Leidenfrost. En este caso se introdujo un objeto de cobre en agua. El ciclo se recorre de izquierda a derecha, a diferencia de la mayoría de los experimentos, incluyendo el del informe en cuestión, donde las etapas ocurren en sentido opuesto, de la VI a la I. \cite{curzon1978}}
+    \label{Leidenpaper}
+\end{figure}
+
+Cuando el proceso corresponde a un enfriamiento, como por ejemplo, un objeto a temperatura ambiente sumergido en nitrógeno líquido a 77 K, las etapas se recorren en orden inverso. En un inicio, el objeto está cubierto por la capa de vapor estable (etapas 6 y 5). A medida que la temperatura disminuye, esta capa se vuelve inestable y colapsa (etapa 4), lo que provoca un aumento súbito en la ebullición (etapas 3 y 2). Finalmente, el proceso alcanza un régimen de convección suave y estable, sin formación de burbujas (etapa 1).
+
+El flujo de calor $\frac{\dot{Q}}{A}$ desde el sólido hacia el líquido puede determinarse mediante la medición de la variación temporal de la temperatura $T(t) $ del sólido. Asumiendo que no existen gradientes de temperatura internos en el sólido (análisis de sistema lumped), se emplea la siguiente ecuación:
+
+\begin{equation}
+    \frac{\dot{Q}}{A}=-\frac{nC_p(T)}{A}\frac{dT}{dt}
+    \label{Flujo de calor}
+\end{equation}
+
+Donde:
+
+\begin{itemize}
+    \item \textit{$n$} es el número de moles del sólido,
+    \item     $A$ es el área superficial
+    \item   $C_p(T)$ es el calor específico molar a presión constante.
+\end{itemize}
+ 
+Para metales como el cobre en el rango de temperaturas de interés $(77-300 )K$, la capacidad calorífica a presión constante, \( C_p \), puede ser aproximada de manera satisfactoria considerando la contribución fonónica y no la electrónica \cite{zemansky1981}. Esta contribución se modela mediante una adaptación del modelo de Einstein, utilizando parámetros específicos para el cobre; esta aproximación está dada por:
+
+\begin{equation}
+    C_V\simeq C_P\simeq 3R\left(\frac{\Theta_E}{T}\right)^2 \frac{e^{\frac{\theta_E}{T}}}{\left(e^{\frac{\theta_E}{T}}-1\right)^2}
+    \label{Calculo Cp}
+\end{equation}
+
+Donde $R$ es la constante de los gases y $\Theta_E$ es la temperatura característica de Einstein. Para el cobre $\Theta_E$ no es constante, sino que varía con la temperatura $T$ respecto a ciertos coeficientes para que el modelo sea coherente frente a los datos experimentales. El modelo de Debye es preferible frente al modelo de Einstein al trabajar a bajas temperaturas. Esta dependencia se expresa mediante la siguiente relación:
+\begin{equation}
+    \theta_E=a\Theta_D+bT+c
+    \label{Theta Einstein}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $\Theta_D=315K$ es la temperaturaA de Debye del cobre.
+    \item $a=0.77K^{-1}$ es un coeficiente de escala que define la proporción de $\Theta_D$ que contribuye al valor base de $\Theta_E$.
+    \item $b=0.26K^{-1}$ es un coeficiente de proporcionalidad que hace que $\Theta_E$ aumente linealmente con la temperatura $T$
+    \item $c=9.17K$ es un offset que ajusta el valor final de $\Theta_E$ para que el cálculo de $C_V$ se alinee perfectamente con los datos experimentales del cobre. 
+
+\end{itemize}
+
+El objetivo de esta práctica es analizar experimentalmente el Efecto Leidenfrost mediante el estudio del proceso de enfriamiento de un cilindro macizo de cobre al ser sumergido en nitrógeno líquido. Para ello, se procederá a reconstruir la curva característica de enfriamiento $T(t)$ y, a partir de ella, determinar el flujo de calor específico $\frac{\dot{Q}}{A}$ en función de la temperatura, con el propósito de identificar las distintas etapas de transferencia de calor que caracterizan el fenómeno. Además, se investigará el impacto del estado de la superficie en la dinámica de enfriamiento y en la transición entre los diferentes regímenes, comparando mediciones realizadas con aquellas donde se modificaron las propiedades superficiales mediante la aplicación de capas de film plástico.
+
+
+
+\section{Desarrollo experimental}
+
+El montaje experimental, representado en la Figura \ref{Esquema experimental}, consistió en un cilindro sólido de cobre. A partir de sus dimensiones, se calculó un área superficial total de $A=(0.038 \pm 0.001) m^2$
+
+Para la medición de la temperatura durante el proceso de enfriamiento, se utilizó una termocupla tipo K. Uno de sus extremos (la junta de referencia) quedó sumergido en un baño térmico de agua y hielo a 273 K, proporcionando una referencia de temperatura estable y conocida. El otro extremo fue fijado al cilindro de cobre. Dado que la señal de voltaje generada es del orden de los mili volts, se empleó un multímetro Agilent 3440A, debido a su alta sensibilidad, para captar y registrar la diferencia de potencial en función del tiempo.
+
+
+El procedimiento inicial, basado en metodologías establecidas\cite{listerman1986}, consistió en sumergir el cilindro mediante un hilo, permitiendo su inmersión controlada en nitrógeno líquido, asegurando que toda su superficie estuviera en contacto con el criógeno. Simultáneamente, se inició la adquisición de la señal de voltaje en función del tiempo. Para caracterizar el comportamiento del cobre con su superficie natural, este proceso se repitió ocho veces, registrando datos durante 180 segundos en cada medición. Para poder analizar el efecto en función de la temperatura y no del voltaje medido se utilizó un polinomio característico de la termocupla.
+
+Posteriormente, con el objetivo de estudiar el efecto de modificar las propiedades de la superficie sobre el fenómeno de Leidenfrost, se recubrió el cilindro con film plástico. Se realizaron dos series adicionales de mediciones bajo las mismas condiciones: una con una capa delgada y otra con múltiples capas, registrando también la evolución de la señal de voltaje durante 180 segundos en cada caso.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{image2.png}
+    \caption{Esquema del montaje experimental. Se presenta un cilindro de cobre (Cu) suspendido mediante un hilo y sumergido en nitrógeno líquido. La termocupla está conectada en un extremo al cilindro y en el otro al baño de referencia de agua con hielo a 273 K. La señal de voltaje se obtiene mediante un multímetro y es enviada a la PC.}
+    \label{Esquema experimental}
+\end{figure}
+
+
+
+\section{Resultados y discusión}
+
+\subsection{Estudio de las etapas de enfriamiento del material}
+
+\indent A partir de las mediciones de voltaje obtenidas por la termocupla, los datos fueron convertidos en valores de temperatura utilizando el polinomio de calibración correspondiente. Para cada medición, se calcularon tanto la temperatura en función del tiempo, \( T(t) \), como su derivada temporal, \( \frac{dT}{dt} \), que son cantidades necesarias para determinar el flujo de calor según la ecuación \ref{Flujo de calor}. Es importante recalcar que para lograr una correcta obtención de la derivada temporal se debió previamente suavizar la curva obtenida (función smooth), la cual realiza una convolución sobre la cantidad de datos indicada alrededor de cada punto medido. Así se logra obtener una derivada sin ruido excesivo.
+En la Figura \ref{fig:placeholder}, se presenta la evolución temporal de la temperatura del cilindro de cobre durante una de las mediciones, junto con su derivada correspondiente.
+
+\\
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{xzxczxczxc.png}
+    \caption{Evolución temporal de la temperatura $T(t)$ (azul) y su derivada respecto al tiempo $\frac{dT}{dt}$ (rojo punteado), registradas durante el proceso de enfriamiento de un cilindro de cobre en nitrógeno líquido. El pico en la derivada temporal corresponde al colapso de la capa de vapor de Leidenfrost y a la transición hacia una ebullición nucleada intensa.}
+    \label{fig:placeholder}
+\end{figure}
+\\
+\indent Una vez obtenidas las curvas de temperatura \( T(t) \) y su derivada, se procedió a utilizar las ecuaciones \ref{Theta Einstein}, \ref{Calculo Cp} y \ref{Flujo de calor} para calcular el flujo de calor \( \dot{Q}/A \). Este flujo se representó gráficamente en función de la diferencia de temperatura \( \Delta T = T - T_{SAT} \) durante la totalidad del experimento, como se muestra en la Figura \ref{Efecto}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{sadasdsadas.png}
+    \caption{Análisis del flujo de calor $\frac{\dot{Q}} {A}$ en función de la diferencia de temperatura \( \Delta T = T - T_{SAT} \) para un cilindro de cobre en nitrógeno líquido. En la figura de la izquierda, se presentan ocho mediciones individuales, representadas en escala logarítmica. La imagen de la derecha muestra el valor promedio de dichas mediciones(negro). Las zonas sombreadas, llamadas regiones, corresponden a cada etapa del experimento. Siendo las etapas IV, V y VI las mas importantes ya que durante estas ocurre el efecto Leidenfrost. Durante las cuales a una temperatura$\Delta T = (150 - 80) K$ una capa de vapor actúa como aislante térmico.}
+    \label{Efecto}
+\end{figure}
+\indent Los resultados obtenidos muestran una correspondencia cualitativa con el comportamiento teórico esperado, como se presenta en la Figura \ref{Leidenpaper}. Dado que los medios utilizados difieren, la comparación debe centrarse en la presencia y la secuencia de los regímenes de transferencia de calor, en lugar de los valores específicos de temperatura o duración.
+Al analizar la curva promedio (Figura \ref{Efecto}, derecha) para valores decrecientes de $\Delta T$ , es decir, siguiendo el proceso de enfriamiento, se identifican las siguientes etapas:
+
+\begin{enumerate}
+    \item Etapa VI (verde): Inmediatamente después de la inmersión ($\Delta T \simeq  (150 - 110) K$), el flujo de calor es elevado y predominantemente determinado por radiación, correspondiente a la etapa VI.
+
+    \item Etapa V (azul): A medida que el cilindro se enfría ($\Delta T \simeq  (110 - 90) K$), el flujo de calor disminuye de manera progresiva, identificándose en la etapa V, donde una capa de vapor estable actúa como aislante, evidenciando el efecto Leidenfrost.
+
+    \item Etapa IV (rojo): Alrededor de $\Delta T \simeq  100 K$, el flujo de calor alcanza un mínimo y, posteriormente, aumenta abruptamente. Este incremento corresponde a la etapa IV, en la cual la capa de vapor se desestabiliza y colapsa.
+
+    \item Etapa III (naranja), II (amarillo) y I (violeta): Para valores de $ \Delta T \leq 100K$, el flujo de calor disminuye de forma aproximadamente lineal, atravesando las etapas de ebullición nucleada intensa (etapa III), ebullición nucleada (etapa II) y, finalmente, convección natural (etapa I), momento en el cual el cilindro se aproxima a la temperatura del baño de nitrógeno.
+
+\end{enumerate}
+
+La identificación de estas seis etapas en la secuencia teórica valida la presencia del efecto Leidenfrost en nuestro sistema experimental.
+\\
+
+
+\subsection{Modificación del material}
+\indent Se realizó una nueva versión del experimento, en la cual se modificó de manera reversible la superficie del cilindro mediante la colocación de láminas de film plástico. En la Figura \ref{compa} se presenta el flujo de calor $\frac{\dot{Q}} {A}$ en función de la diferencia de temperatura $\Delta T$ para tres condiciones superficiales diferentes: superficie natural (promedio), una capa de film y tres capas de film.
+
+\indent A partir de estos resultados, es posible observar que, a medida que la superficie está más recubierta por el material, el efecto Leidenfrost se ve atenuado y las etapas características se desplazan. Este comportamiento puede explicarse considerando que la capa plástica modifica las propiedades superficiales, dificultando la formación y estabilización de la capa de vapor aislante característica del fenómeno. A mayor recubrimiento en la superficie, menor es la cantidad de vapor acumulado alrededor del cobre, lo que reduce la eficiencia del aislamiento térmico y, en consecuencia, disminuye la transferencia de calor global.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{sdasdsd.png}
+    \caption{Curvas de flujo de calor  $\frac{\dot{Q}} {A}$ en función de $\Delta T$ para el sistema cobre-nitrógeno líquido. La curva negra representa el promedio de mediciones con superficie natural, mientras que las curvas azul y roja corresponden a recubrimientos con una y tres capas de film plástico, respectivamente. Se observa que el aumento del aislamiento superficial desplaza las etapas de transferencia de calor y atenúa notablemente el efecto Leidenfrost.}
+    \label{compa}
+\end{figure}
+
+\indent El análisis revela un desplazamiento notable en la posición de las etapas de transferencia de calor entre las curvas. Como era de esperarse, al recubrir el cobre con film, la región de mínimo flujo de calor asociada a la formación de una capa de vapor estable se atenúa y desplaza, volviéndose menos perceptible en comparación con el caso de superficie natural. Se observa una disminución clara del flujo de calor al incrementar el recubrimiento, confirmando que las alteraciones superficiales afectan significativamente la dinámica del efecto Leidenfrost.
+
+\indent Esto confirma que las propiedades superficiales desempeñan un papel crucial en la manifestación del efecto Leidenfrost, teniendo importantes implicancias para el diseño y control de procesos térmicos en condiciones criogénicas.
+
+\section{Conclusiones}
+
+\indent El análisis experimental permitió confirmar la presencia del efecto Leidenfrost en el sistema cobre-nitrógeno líquido, a través de la identificación de las seis etapas características en la curva de flujo térmico. Se demostró que el estado de la superficie del sólido es un factor crítico que influye significativamente en la dinámica del fenómeno: el recubrimiento con film plástico no solo reduce la transferencia de calor en términos generales, sino que también modifica la estabilidad de la capa de vapor, desplazando y atenuando la firma característica del efecto Leidenfrost. En conclusión, la manifestación del efecto Leidenfrost depende en gran medida de las propiedades superficiales del material, lo cual tiene importantes implicancias para el diseño y control de procesos térmicos en condiciones criogénicas.
+
+\section{Referencias}
+\begin{thebibliography}{99}
+\bibitem{curzon1978} 
+F. L. Curzon, 
+\textit{The Leidenfrost phenomenon}, 
+Am. J. Phys. \textbf{46}, 825 (1978).
+
+\bibitem{listerman1986} 
+T. W. Listerman, T. A. Boshinski and L. F. Knese, 
+\textit{Cooling by immersion in liquid nitrogen}, 
+Am. J. Phys. \textbf{54}, 554 (1986).
+
+\bibitem{zemansky1981} 
+M. W. Zemansky and R. H. Dittman,
+\textit{Heat and Thermodynamics}, 
+McGraw-Hill, New York, 6th ed. (1981).
+\end{thebibliography}
+\end{document}
+
+
+
+Para añadir una tabla: 
+
+\begin{table}[H]
+\centering
+\begin{tabular}[c]{cc}% las barras son las lineas verticales. La letra, la alineacion del texto de adentro: l(left), r(right), c(center)
+    \hline % linea horizontal
+    \multicolumn{2}{c}{General} \\ 
+    \hline
+    Parámetro    & Valor \\
+    \hline
+     Parámetro 1      & Valor 1     \\
+    Parámetro 2  & Valor 2  \\
+    Parámetro 3       &  Valor 3   \\% Definir dónde termina la columna con un signo &
+    \hline
+  \end{tabular}
+  \caption{\footnotesize {Pie de tabla de ejemplo.}}
+  \label{tab:ejemplo}%nombre para despues llamar a la tabla
+\end{table}
+
+\subsection{Mediciones A}
+
+Si un experimento esta subdividido en etapas claras, pueden usarse subsecciones. 
