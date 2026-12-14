@@ -51,7 +51,7 @@ Our explanation is that plastic is a poor conductor, so its outer face stays muc
 
 ## Revisiting the project in 2026
 
-The raw data were lost, so I digitized the curves from the report figures ([`tools/digitize.py`](tools/digitize.py), output in [`data/digitized`](data/digitized)). Every number on this page comes from those curves, with the precision the images allow.
+The raw data were lost, so I digitized the curves from the report figures ([`tools/digitize.py`](tools/digitize.py), output in [`data/digitized`](data/digitized)). Every number on this page comes from those curves, with the precision the images allow, and the figures with English labels were redrawn from them ([`tools/english_figures.py`](tools/english_figures.py)).
 
 Going over the data again, two conclusions of the original report did not hold up. We had attributed the high-temperature end of the curve to thermal radiation, but even a perfect black body at 300 K facing the bath radiates at most $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, about 3% of what we measured; that part is simply film boiling. We had also written that the film *reduced* the heat flux, when our own figure shows the opposite. The temperatures of each regime now come from the averaged curve instead of the original text. The revised report, in [English](report/report_en.pdf) and [Spanish](report/informe.pdf), includes these corrections; the [original 2024 report](report/original_2024/informe_original_2024.pdf) is kept for reference.
 

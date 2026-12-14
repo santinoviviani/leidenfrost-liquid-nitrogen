@@ -51,7 +51,7 @@ Nuestra explicación es que el plástico conduce mal el calor, así que su cara 
 
 ## Revisión del proyecto en 2026
 
-Los datos crudos se perdieron, así que digitalicé las curvas de las figuras del informe ([`tools/digitize.py`](tools/digitize.py), resultados en [`data/digitized`](data/digitized)). Todos los números de esta página salen de esas curvas, con la precisión que permiten las imágenes.
+Los datos crudos se perdieron, así que digitalicé las curvas de las figuras del informe ([`tools/digitize.py`](tools/digitize.py), resultados en [`data/digitized`](data/digitized)). Todos los números de esta página salen de esas curvas, con la precisión que permiten las imágenes, y las figuras con etiquetas en inglés se rehicieron a partir de ellas ([`tools/english_figures.py`](tools/english_figures.py)).
 
 Al revisar los datos, dos conclusiones del informe original no se sostuvieron. Habíamos atribuido el extremo de temperatura alta de la curva a la radiación térmica, pero incluso un cuerpo negro ideal a 300 K frente al baño emite como mucho $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, alrededor del 3 % de lo que medimos; esa parte es simplemente ebullición en película. También habíamos escrito que el film *reducía* el flujo de calor, cuando nuestra propia figura muestra lo contrario. Además, las temperaturas de cada régimen ahora salen de la curva promedio y no del texto original. El informe revisado, en [español](report/informe.pdf) y en [inglés](report/report_en.pdf), incluye estas correcciones; el [informe original de 2024](report/original_2024/informe_original_2024.pdf) queda como referencia.
 
