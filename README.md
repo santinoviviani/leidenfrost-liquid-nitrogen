@@ -1,169 +1,97 @@
 # Leidenfrost effect in liquid nitrogen
 
-**[Versión en español](README.es.md)**
+[Versión en español](README.es.md)
 
-An experimental study of how a solid copper cylinder cools down in liquid nitrogen (77 K). We measured the cylinder's temperature with a thermocouple and computed the heat flux from its rate of change. From that we reconstructed the **boiling curve** and identified the heat-transfer regimes, including the **Leidenfrost regime**, where an insulating vapour film slows the cooling down. We then studied how covering the surface with plastic film changes the process.
+Drop a room-temperature piece of copper into liquid nitrogen and, at first, it cools surprisingly slowly. The nitrogen touching the metal boils at once and wraps it in a thin layer of gas that insulates it, the same thing that makes a drop of water skate across a very hot pan. This is the Leidenfrost effect.
 
-> Lab project, *Laboratorio 4*, B.Sc. in Physics, Universidad de Buenos Aires (FCEN), September 2024.
-> Team of two students; I took part in every stage: setup, measurements, analysis and report.
-> This repository (2026) reorganizes and extends the original work. See [What is new in this repository](#what-is-new-in-this-repository).
+In this lab project we measured how a copper cylinder cools in liquid nitrogen, turned its temperature curve into a heat-flux curve, and identified the different ways heat leaves the metal along the way. We also tried wrapping the copper in plastic film which, against intuition, made it cool faster.
 
-![Measured boiling curves for the bare and coated surfaces](figures/measured_boiling_curves.png)
+The experiment was part of *Laboratorio 4* (B.Sc. in Physics, Universidad de Buenos Aires) in September 2024, and I did it together with my lab partner Lucas Virzi; we shared every part of the work. In 2026 I came back to it: I recovered the data from the report figures, corrected two of our conclusions and added a numerical model ([see below](#revisiting-the-project-in-2026)).
 
-## In short
+![Measured boiling curves for bare and coated copper](figures/measured_boiling_curves.png)
 
-- **The phenomenon:** when you drop a warm piece of metal into liquid nitrogen (−196 °C), it cools surprisingly slowly at first. A layer of nitrogen gas forms around it and works like an insulating blanket. This is the *Leidenfrost effect*, the same reason a drop of water skates around on a very hot pan.
-- **What we did:** we built a setup to record the temperature of a copper cylinder while it cooled from room temperature down to −196 °C, repeated the measurement 10 times, and turned the data into a map of how fast heat leaves the metal at each temperature.
-- **Main finding:** wrapping the metal in thin plastic film made it lose heat **up to 5 times faster** over most of the cooldown, because the plastic stops the gas blanket from forming.
-- **What I added in 2026:** a computer model of the process that agrees with the measurements, explains a flaw in how the original data were processed, and comes with tests and documentation.
-- **Skills shown:** experimental measurement, data analysis in Python, modelling and simulation, critical review of results, teamwork, technical writing.
-
-## Key results
-
-- **Boiling regimes identified** (film, transition and nucleate boiling, natural convection) on the boiling curve of copper in liquid nitrogen, averaged over **8 repeated runs**.
-- **Leidenfrost point** (minimum heat flux, where the vapour film collapses) at **ΔT ≈ 39 K**, with q ≈ 3 × 10³ W/m². **Peak heat flux** at **ΔT ≈ 21 K**, with q ≈ 1.1 × 10⁴ W/m². These values are read from the averaged curve.
-- **A thin plastic coating speeds up cooling.** Between ΔT = 30 and 100 K, the heat flux with the coating is **2–6× higher** than with the bare surface: the coating prevents a stable vapour film from forming.
-- **Radiation is negligible** in this experiment. Even a perfect black body at 300 K would radiate at most ~460 W/m², about 3 % of the measured heat flux at the start of the cooling.
-- **A physical model built from literature correlations** (added in 2026) reproduces the film-boiling regime within a factor of ~1.5 with no fitted parameters. It shows that smoothing the data before differentiating can lower the measured peak heat flux several-fold. It also explains the coating effect as a wetted surface behind a thermal resistance (R ≈ 2 × 10⁻³ m²K/W for one layer, fit within ~20 %).
-
-## Why it matters
-
-Whenever a hot part touches a much colder liquid, a vapour film can form and insulate it. This happens when filling cryogenic tanks and lines (LNG, liquid oxygen and nitrogen), in the chill-down of rocket engines, and when metal parts are quenched in heat treatment. Knowing when this film forms and how to break it is key to designing these processes.
-
-## Experimental setup
+## Setup
 
 ![Setup diagram](figures/setup_diagram.png)
 
-- **Sample:** solid copper cylinder, total surface area A = (0.038 ± 0.001) m², hung from a thread and lowered into liquid nitrogen.
-- **Thermometry:** type K thermocouple fixed to the cylinder, with its reference junction in an ice-water bath at 273 K.
-- **Acquisition:** Agilent digital multimeter, logging the thermocouple voltage (mV) vs. time to a PC, 180 s per run.
-- **Runs:** 8 with the bare copper surface, 1 with one layer of plastic film, 1 with three layers.
+A solid copper cylinder with surface area $A = (0.038 \pm 0.001)\ \mathrm{m^2}$ hangs from a thread and is lowered into liquid nitrogen, which boils at $T_{sat} = 77\ \mathrm{K}$. A type K thermocouple is attached to the cylinder, with its reference junction in ice water, and a digital multimeter logs its voltage for 180 s. We did eight runs with the bare surface, one with a single layer of plastic film and one with three layers.
 
-## Method
+## From temperature to heat flux
 
-1. Thermocouple voltage → temperature, using the calibration polynomial of the type K thermocouple.
-2. Smoothing of T(t) with a moving-average filter, so the numerical derivative dT/dt is not dominated by noise.
-3. Heat flux per unit area, assuming the cylinder is at a uniform temperature (lumped-capacitance model):
+The thermocouple voltage is converted to temperature with the type K calibration polynomial, smoothed with a moving average and differentiated. Copper conducts heat so well that we can treat the cylinder as having a single, uniform temperature, and then the heat flux through its surface is
 
-$$\frac{\dot Q}{A} = -\frac{n C_p(T)}{A} \frac{dT}{dt}$$
+$$\frac{\dot Q}{A} = -\frac{n\ C_p(T)}{A}\frac{dT}{dt}$$
 
-4. Heat capacity of copper from an Einstein model with a temperature-dependent Einstein temperature, fitted to experimental data for copper between 77 and 300 K:
+where $n$ is the number of moles of copper and $C_p(T)$ its molar heat capacity. For $C_p$ we used an Einstein model whose characteristic temperature $\Theta_E$ grows with $T$:
 
-$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},\qquad \Theta_E = a \Theta_D + bT + c$$
+$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2}, \qquad \Theta_E = a\ \Theta_D + b\ T + c$$
 
-with Θ_D = 315 K, a = 0.77, b = 0.26 and c = 9.17 K.
-
-5. Average of the 8 runs, plotted on a log–log scale against ΔT = T − T_sat (T_sat = 77 K).
-
-All the analysis was done in Python (NumPy, SciPy, Matplotlib) on Google Colab.
+with $\Theta_D = 315\ \mathrm{K}$, $a = 0.77$, $b = 0.26$ and $c = 9.17\ \mathrm{K}$. All the analysis was done in Python on Google Colab.
 
 ## Results
 
-### Cooling curve of a single run
+![Temperature and its derivative vs time for one run](figures/temperature_and_derivative.png)
 
-![Temperature and its derivative vs time](figures/temperature_and_derivative.png)
+In a single run, the cylinder cools at about $0.7\ \mathrm{K/s}$ while the gas layer surrounds it, and at about $4\ \mathrm{K/s}$ once the layer collapses. In this run the collapse happens at $\Delta T = T - T_{sat} \approx 90\ \mathrm{K}$, higher than in the average below; the runs vary quite a bit.
 
-The cylinder cools slowly while it is covered by the vapour film (about −0.7 K/s). When the film collapses, the cooling rate jumps to about −4 K/s. In this particular run the collapse happens at ΔT ≈ 90 K, higher than in the averaged curve below (≈ 39 K), which shows how much individual runs vary.
+![Heat flux vs ΔT: individual runs and their average, with the regimes shaded](figures/heat_flux_stages.png)
 
-### Boiling curve and regimes
+Averaging the eight runs and plotting $\dot Q/A$ against $\Delta T$ gives the boiling curve. Reading it from right to left, which is the order in which things happen as the cylinder cools:
 
-![Heat flux vs ΔT: individual runs and average with regimes shaded](figures/heat_flux_stages.png)
+- Above about 40 K the cylinder is in film boiling. The gas layer covers it and the heat flux drops slowly.
+- At $\Delta T \approx 39\ \mathrm{K}$ the heat flux reaches its minimum, about $3 \times 10^3\ \mathrm{W/m^2}$. This is the Leidenfrost point, where the layer becomes unstable.
+- Between 39 and 21 K the layer breaks up and the liquid starts touching the copper. The heat flux climbs fast and peaks at about $1.1 \times 10^4\ \mathrm{W/m^2}$ at $\Delta T \approx 21\ \mathrm{K}$.
+- Below that comes nucleate boiling, with bubbles forming on the surface, and finally plain convection as the cylinder reaches the bath temperature.
 
-Following the cooling (from right to left on the plot):
+### Plastic film
 
-| Regime | Approx. ΔT | What happens |
-|---|---|---|
-| Film boiling | ≳ 40 K | A continuous vapour film surrounds the cylinder and insulates it. Heat flux decreases slowly as the cylinder cools. |
-| Leidenfrost point | ≈ 39 K | Minimum heat flux; the vapour film becomes unstable. |
-| Transition boiling | 21–39 K | The film breaks up and the liquid starts touching the surface; heat flux rises quickly. |
-| Peak heat flux | ≈ 21 K | Maximum heat removal. |
-| Nucleate boiling | a few K – 21 K | Bubbles form at the surface; heat flux falls as ΔT decreases. |
-| Natural convection | ≲ a few K | No bubbles; the cylinder approaches the bath temperature. |
+The figure at the top compares the three surfaces. With one layer of film the minimum disappears: between 30 and 100 K the heat flux is 5 to 6 times higher than with bare copper, and the peak moves up to about 65 K. Three layers push in the same direction, but only by a factor of about 2. Bare copper does better only below roughly 15 K.
 
-### Effect of the surface
+Our explanation is that plastic is a poor conductor, so its outer face stays much colder than the copper underneath. That cold face can't hold a gas layer, the liquid wets it early, and boiling becomes efficient while the copper is still warm.
 
-![Heat flux vs ΔT for the three surface conditions (original figure)](figures/surface_film_comparison.png)
+## Revisiting the project in 2026
 
-With one layer of film (blue), the minimum of the bare surface disappears. The heat flux in the 30–100 K range is 5–6× higher, and the peak moves to ΔT ≈ 65 K. With three layers (red), the effect is weaker (about 2×) but in the same direction. Below ΔT ≈ 15 K the bare surface transfers more heat.
+The raw data were lost, so I digitized the curves from the report figures ([`tools/digitize.py`](tools/digitize.py), output in [`data/digitized`](data/digitized)). Every number on this page comes from those curves, with the precision the images allow.
 
-The interpretation: plastic is a poor heat conductor, so its outer surface is much colder than the copper. That colder surface cannot sustain the vapour film, so the liquid wets it earlier and boiling becomes efficient while the copper is still warm.
+Going over the data again, two conclusions of the original report did not hold up. We had attributed the high-temperature end of the curve to thermal radiation, but even a perfect black body at 300 K facing the bath radiates at most $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, about 3% of what we measured; that part is simply film boiling. We had also written that the film *reduced* the heat flux, when our own figure shows the opposite. The temperatures of each regime now come from the averaged curve instead of the original text. The [revised report](report/informe.pdf) (in Spanish, with an English abstract) includes these corrections.
 
-## Simulation: model vs. measurements
+### A model to compare against
 
-The notebook [`notebooks/simulation.ipynb`](notebooks/simulation.ipynb) builds the boiling curve of liquid nitrogen from standard correlations: Rohsenow (nucleate boiling), Zuber (peak and minimum heat flux), Bromley (film boiling) and radiation. Nitrogen properties come from CoolProp. The model is in [`src/cooling_model.py`](src/cooling_model.py) and has tests in [`tests/`](tests/).
-
-**Boiling curve.** In film boiling (ΔT ≳ 100 K) the model and the measurement agree within a factor of ~1.5, with no fitted parameters. At lower ΔT they disagree: the measured peak heat flux is ~15× lower than the predicted 1.6 × 10⁵ W/m².
+I wrote a model ([`src/cooling_model.py`](src/cooling_model.py), with [tests](tests/)) that builds the boiling curve of liquid nitrogen from standard correlations (Rohsenow for nucleate boiling, Zuber for the maximum and minimum heat flux, Bromley for film boiling), takes the nitrogen properties from CoolProp, and integrates the cooling of the cylinder. The full analysis is in [`notebooks/simulation.ipynb`](notebooks/simulation.ipynb).
 
 ![Boiling curve: correlations vs. measurement](figures/model_vs_measured_boiling_curve.png)
 
-**Cooling curve.** Integrating the cooling of the copper cylinder reproduces the film-boiling part of a measured run (both reach 200 K at ≈ 70 s and 170 K at ≈ 100–110 s). The thermal mass per unit area, which the report does not give, was inferred from the data.
+In film boiling, model and measurement agree within a factor of 1.5 without adjusting anything. The report doesn't give the cylinder's diameter, so the gray band covers 1 to 4 cm. At lower $\Delta T$ they stop agreeing: the measured peak is about 15 times lower than the predicted $1.6 \times 10^5\ \mathrm{W/m^2}$.
 
 ![Cooling curve: model vs. one measured run](figures/model_vs_measured_cooling.png)
 
-**Why the measured peak is so low.** Applying the original analysis (moving-average smoothing, then differentiating) to the *simulated* cooling curve shows the effect. A 10 s window lowers the recovered peak ~4× and moves it from ΔT ≈ 9 K to ≈ 35 K. Smoothing explains part of the gap. Thermocouple response time and temperature gradients in the cylinder probably explain the rest, but they were not quantified. Practical lesson: to capture fast events, sample fast and keep the smoothing window shorter than the event.
+The simulated cooling follows the measured run through film boiling: both reach 200 K at about 70 s and 170 K at about 100–110 s. Since the report doesn't give the cylinder's mass either, I estimated $n/A$ from the data.
 
 ![Effect of smoothing on the recovered heat flux](figures/smoothing_effect.png)
 
-**Why the coating speeds up cooling.** If the coated surface stays wetted and the coating acts as a thermal resistance in series, one fitted resistance (R ≈ 2.1 × 10⁻³ m²K/W) reproduces the 1-layer curve from ΔT ≈ 1 to 55 K within ~20 %. That value is much larger than for the plastic film alone, which suggests the gas trapped between film and copper dominates. This is an interpretation, not a measurement. The model does not capture the return to film boiling above ≈ 65 K.
+The low peak turned out to be partly our own doing. I ran our original analysis (moving average, then derivative) on the simulated curve, where the true heat flux is known. With a 10 s window, the recovered peak comes out about 4 times lower and shifts from 9 K to 35 K, because the transition lasts only a couple of seconds and a wide window smears it out. That doesn't explain the whole factor of 15. The thermocouple's response time and temperature differences inside the cylinder probably account for the rest, but I can't check that without the raw data. Next time: sample faster and smooth less.
 
 ![Coated surfaces: model with a series thermal resistance](figures/coating_model.png)
 
-## What is new in this repository
-
-The original raw data were not preserved. For this repository I:
-
-- **Digitized** the curves from the report figures ([`tools/digitize.py`](tools/digitize.py)) and saved them in [`data/digitized/`](data/digitized/). Each file says it comes from a figure; precision is limited by the image.
-- **Re-checked the physics** with those data, and corrected two interpretations of the original report:
-  - The report attributed the high-ΔT stage to **radiation**. A black-body estimate shows radiation is at most ~3 % of the measured flux, so that stage is part of film boiling.
-  - The report concluded that the coating **reduced** the heat flux. Its own figure shows the opposite in the Leidenfrost range: the coating increases it by 2–6×.
-  - The stage temperatures are now taken from the averaged curve (Leidenfrost point ≈ 39 K) instead of the values in the original text.
-- **Built a simulation** of the boiling curve and of the cooling process, compared it with the measurements, and used it to explain the low measured peak and the effect of the coating (see [Simulation](#simulation-model-vs-measurements)).
-- **Redrew the main figures in English** from the digitized data.
-- **Revised the report** with these corrections: [`report/informe.pdf`](report/informe.pdf) (in Spanish, with an English abstract).
-
-## Skills demonstrated
-
-- **Experimental work:** handling cryogenic liquids, thermocouple thermometry with a reference junction, data logging, repeated runs to average out variability.
-- **Data analysis:** smoothing and numerical differentiation of noisy signals, physical modelling (Einstein heat capacity), log–log analysis, averaging across runs, data recovery by digitizing figures.
-- **Modelling and simulation:** building a model from engineering correlations, integrating ODEs (SciPy), fitting a parameter, validating against data, and using the model to diagnose a measurement artifact.
-- **Software practices:** reusable Python module, unit tests (pytest), reproducible notebook, version control.
-- **Experimental design:** changing one variable at a time (the surface condition) to test a hypothesis.
-- **Critical review:** re-examining my own earlier conclusions against the data and correcting them openly.
-- **Communication and teamwork:** a two-person project, technical report in LaTeX, documentation for a non-specialist audience.
-
-## Repository structure
-
-```
-├── README.md / README.es.md
-├── report/        revised report (LaTeX + PDF, Spanish with English abstract)
-├── figures/       new figures (English) and original report figures (Spanish labels)
-├── data/digitized curves extracted from the figures (CSV)
-├── tools/         digitize.py, the extraction script
-├── src/           cooling_model.py: boiling curve and cooling simulation
-├── notebooks/     simulation.ipynb: model vs. measurements
-└── tests/         unit tests (python -m pytest)
-```
+For the film, I assumed the coated surface stays wet and that the plastic adds a thermal resistance $R_c$ in series with boiling, so that $\Delta T_{Cu} = \Delta T_s + R_c\ q(\Delta T_s)$, where $\Delta T_s$ is the temperature difference at the outer surface. A single fitted value, $R_c \approx 2.1 \times 10^{-3}\ \mathrm{m^2 K/W}$, reproduces the one-layer curve between 1 and 55 K within 20%. That is far more than a thin plastic sheet alone would give, so most of it is probably the gas trapped between the film and the copper. With three layers the fit is worse (about 50%), and the model doesn't capture the jump back to film boiling above 65 K.
 
 ## Limitations
 
-- There are no raw data; every number in this repository comes from curves digitized from the figures.
-- The cylinder's surface area is the value reported in 2024; its dimensions could not be measured again.
-- The lumped model assumes a uniform temperature inside the cylinder. This is reasonable for copper, but less accurate during the fastest cooling.
-- The heat-flux values depend on the smoothing applied before differentiating (quantified in the simulation).
-- Model parameters not measured in the experiment: cylinder diameter (1–4 cm explored), Rohsenow constant C_sf = 0.013 and emissivity 0.1.
+- There are no raw data; everything comes from digitized figures.
+- The surface area is the 2024 value; the cylinder couldn't be measured again.
+- The uniform-temperature assumption is weakest during the fastest part of the cooling.
+- The model relies on values we never measured: the diameter (1 to 4 cm explored), the Rohsenow constant $C_{sf} = 0.013$ and an emissivity of 0.1.
 
 ## References
 
 1. F. L. Curzon, *The Leidenfrost phenomenon*, Am. J. Phys. **46**, 825 (1978).
 2. T. W. Listerman, T. A. Boshinski and L. F. Knese, *Cooling by immersion in liquid nitrogen*, Am. J. Phys. **54**, 554 (1986).
 3. M. W. Zemansky and R. H. Dittman, *Heat and Thermodynamics*, 6th ed., McGraw-Hill (1981).
-4. F. P. Incropera, D. P. DeWitt, T. L. Bergman and A. S. Lavine, *Fundamentals of Heat and Mass Transfer*, Wiley, ch. 10 (boiling correlations).
+4. F. P. Incropera, D. P. DeWitt, T. L. Bergman and A. S. Lavine, *Fundamentals of Heat and Mass Transfer*, Wiley, ch. 10.
 5. I. H. Bell, J. Wronski, S. Quoilin and V. Lemort, *Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp*, Ind. Eng. Chem. Res. **53**, 2498 (2014).
 
-## Author and license
+---
 
-Santino Viviani · [LinkedIn](https://www.linkedin.com/in/santino-viviani-33233a379/) · [GitHub](https://github.com/santinoviviani)
+Santino Viviani · [LinkedIn](https://www.linkedin.com/in/santino-viviani-33233a379/)
 
-The code reorganization and documentation in this repository were prepared with the help of an AI assistant (Claude) and reviewed by me.
-
-Code: MIT license. Text and figures: CC BY 4.0.
+I reorganized the code and wrote this documentation with help from an AI assistant (Claude), and reviewed all of it. Code under the MIT license; text, figures and data under CC BY 4.0.

@@ -1,169 +1,97 @@
 # Efecto Leidenfrost en nitrógeno líquido
 
-**[English version](README.md)**
+[English version](README.md)
 
-Estudio experimental de cómo se enfría un cilindro macizo de cobre sumergido en nitrógeno líquido (77 K). Medimos la temperatura del cilindro con una termocupla y, a partir de cómo cambia en el tiempo, calculamos el flujo de calor. Con eso reconstruimos la **curva de ebullición** e identificamos los regímenes de transferencia de calor, entre ellos el **régimen de Leidenfrost**: una película de vapor aislante que frena el enfriamiento. Después estudiamos cómo cambia el proceso al cubrir la superficie con film plástico.
+Si se sumerge una pieza de cobre a temperatura ambiente en nitrógeno líquido, al principio se enfría sorprendentemente lento. El nitrógeno que toca el metal hierve de inmediato y lo envuelve en una capa delgada de gas que lo aísla, lo mismo que hace que una gota de agua "patine" sobre una sartén muy caliente. Eso es el efecto Leidenfrost.
 
-> Proyecto de *Laboratorio 4*, Licenciatura en Ciencias Físicas, Universidad de Buenos Aires (FCEN), septiembre de 2024.
-> Trabajo en equipo de dos estudiantes; participé en todas las etapas: montaje, mediciones, análisis e informe.
-> Este repositorio (2026) reorganiza y amplía el trabajo original. Ver [Qué hay de nuevo en este repositorio](#qué-hay-de-nuevo-en-este-repositorio).
+En este proyecto de laboratorio medimos cómo se enfría un cilindro de cobre en nitrógeno líquido, pasamos de la curva de temperatura a una curva de flujo de calor e identificamos las distintas formas en que el calor sale del metal durante el proceso. También probamos envolver el cobre en film plástico, que, en contra de lo que uno esperaría, hizo que se enfriara más rápido.
 
-![Curvas de ebullición medidas para la superficie natural y las recubiertas](figures/measured_boiling_curves.png)
+El experimento fue parte de *Laboratorio 4* (Licenciatura en Ciencias Físicas, Universidad de Buenos Aires) en septiembre de 2024, y lo hice junto con mi compañero de laboratorio Lucas Virzi; trabajamos los dos en todas las etapas. En 2026 lo retomé: recuperé los datos a partir de las figuras del informe, corregí dos de nuestras conclusiones y agregué un modelo numérico ([ver más abajo](#revisión-del-proyecto-en-2026)).
 
-## En pocas palabras
+![Curvas de ebullición medidas para el cobre natural y recubierto](figures/measured_boiling_curves.png)
 
-- **El fenómeno:** cuando se sumerge una pieza de metal a temperatura ambiente en nitrógeno líquido (−196 °C), al principio se enfría sorprendentemente lento. Alrededor se forma una capa de gas de nitrógeno que funciona como una manta aislante. Es el *efecto Leidenfrost*, lo mismo que hace que una gota de agua "patine" sobre una sartén muy caliente.
-- **Qué hicimos:** armamos un montaje para registrar la temperatura de un cilindro de cobre mientras se enfriaba desde temperatura ambiente hasta −196 °C, repetimos la medición 10 veces y convertimos los datos en un mapa de qué tan rápido sale el calor del metal a cada temperatura.
-- **Resultado principal:** envolver el metal en film plástico hizo que perdiera calor **hasta 5 veces más rápido** durante la mayor parte del enfriamiento, porque el plástico impide que se forme la manta de gas.
-- **Qué agregué en 2026:** un modelo computacional del proceso que coincide con las mediciones, explica una falla en cómo se procesaron los datos originales y tiene tests y documentación.
-- **Habilidades que muestra:** medición experimental, análisis de datos en Python, modelado y simulación, revisión crítica de resultados, trabajo en equipo, redacción técnica.
-
-## Resultados principales
-
-- **Regímenes de ebullición identificados** (ebullición en película, de transición y nucleada, convección natural) en la curva de ebullición del cobre en nitrógeno líquido, promediando **8 corridas**.
-- **Punto de Leidenfrost** (mínimo del flujo de calor, donde colapsa la película de vapor) en **ΔT ≈ 39 K**, con q ≈ 3 × 10³ W/m². **Máximo del flujo de calor** en **ΔT ≈ 21 K**, con q ≈ 1,1 × 10⁴ W/m². Son valores leídos de la curva promedio.
-- **Un recubrimiento plástico delgado acelera el enfriamiento.** Entre ΔT = 30 y 100 K, el flujo de calor con recubrimiento es **2 a 6 veces mayor** que con la superficie natural: el recubrimiento impide que se forme una película de vapor estable.
-- **La radiación es despreciable** en este experimento. Incluso un cuerpo negro ideal a 300 K emitiría como mucho ~460 W/m², alrededor del 3 % del flujo medido al comienzo del enfriamiento.
-- **Un modelo físico armado con correlaciones de la literatura** (agregado en 2026) reproduce la ebullición en película dentro de un factor ~1,5, sin parámetros ajustados. Muestra que suavizar los datos antes de derivar puede bajar varias veces el máximo medido del flujo de calor. También explica el efecto del recubrimiento como una superficie mojada detrás de una resistencia térmica (R ≈ 2 × 10⁻³ m²K/W con una capa, ajuste dentro del ~20 %).
-
-## Por qué importa
-
-Cada vez que una pieza caliente entra en contacto con un líquido mucho más frío, puede formarse una película de vapor que la aísla. Pasa al llenar tanques y líneas criogénicas (GNL, oxígeno y nitrógeno líquidos), en el enfriamiento previo de motores de cohete y en el templado de piezas metálicas en tratamientos térmicos. Saber cuándo se forma esa película y cómo romperla es clave para diseñar estos procesos.
-
-## Montaje experimental
+## Montaje
 
 ![Esquema del montaje](figures/setup_diagram.png)
 
-- **Muestra:** cilindro macizo de cobre, área superficial total A = (0,038 ± 0,001) m², colgado de un hilo y sumergido en nitrógeno líquido.
-- **Termometría:** termocupla tipo K fijada al cilindro, con la junta de referencia en un baño de agua con hielo a 273 K.
-- **Adquisición:** multímetro digital Agilent que registra en una PC el voltaje de la termocupla (mV) en función del tiempo, durante 180 s por corrida.
-- **Corridas:** 8 con la superficie de cobre natural, 1 con una capa de film plástico y 1 con tres capas.
+Un cilindro macizo de cobre, de área superficial $A = (0.038 \pm 0.001)\ \mathrm{m^2}$, cuelga de un hilo y se sumerge en nitrógeno líquido, que hierve a $T_{sat} = 77\ \mathrm{K}$. Una termocupla tipo K va fijada al cilindro, con la junta de referencia en agua con hielo, y un multímetro digital registra su voltaje durante 180 s. Hicimos ocho corridas con la superficie natural, una con una capa de film plástico y otra con tres capas.
 
-## Método
+## De la temperatura al flujo de calor
 
-1. Voltaje de la termocupla → temperatura, con el polinomio de calibración de la termocupla tipo K.
-2. Suavizado de T(t) con un filtro de promedio móvil, para que la derivada numérica dT/dt no quede dominada por el ruido.
-3. Flujo de calor por unidad de área, suponiendo que el cilindro tiene temperatura uniforme (modelo de capacidad concentrada):
+El voltaje de la termocupla se pasa a temperatura con el polinomio de calibración tipo K, se suaviza con un promedio móvil y se deriva. El cobre conduce tan bien el calor que se puede suponer que todo el cilindro está a la misma temperatura, y entonces el flujo de calor a través de su superficie es
 
-$$\frac{\dot Q}{A} = -\frac{n C_p(T)}{A} \frac{dT}{dt}$$
+$$\frac{\dot Q}{A} = -\frac{n\ C_p(T)}{A}\frac{dT}{dt}$$
 
-4. Capacidad calorífica del cobre con un modelo de Einstein cuya temperatura de Einstein depende de T, ajustado a datos experimentales del cobre entre 77 y 300 K:
+donde $n$ es la cantidad de moles de cobre y $C_p(T)$ su capacidad calorífica molar. Para $C_p$ usamos un modelo de Einstein cuya temperatura característica $\Theta_E$ crece con $T$:
 
-$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},\qquad \Theta_E = a \Theta_D + bT + c$$
+$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2}, \qquad \Theta_E = a\ \Theta_D + b\ T + c$$
 
-con Θ_D = 315 K, a = 0,77, b = 0,26 y c = 9,17 K.
-
-5. Promedio de las 8 corridas, graficado en escala log–log en función de ΔT = T − T_sat (T_sat = 77 K).
-
-Todo el análisis se hizo en Python (NumPy, SciPy, Matplotlib) en Google Colab.
+con $\Theta_D = 315\ \mathrm{K}$, $a = 0.77$, $b = 0.26$ y $c = 9.17\ \mathrm{K}$. Todo el análisis se hizo en Python, en Google Colab.
 
 ## Resultados
 
-### Curva de enfriamiento de una corrida
+![Temperatura y su derivada en función del tiempo para una corrida](figures/temperature_and_derivative.png)
 
-![Temperatura y su derivada en función del tiempo](figures/temperature_and_derivative.png)
+En una corrida, el cilindro se enfría a unos $0.7\ \mathrm{K/s}$ mientras lo rodea la capa de gas y a unos $4\ \mathrm{K/s}$ cuando la capa colapsa. En esta corrida el colapso ocurre en $\Delta T = T - T_{sat} \approx 90\ \mathrm{K}$, más arriba que en el promedio que sigue; las corridas varían bastante entre sí.
 
-Mientras está cubierto por la película de vapor, el cilindro se enfría lento (unos −0,7 K/s). Cuando la película colapsa, la velocidad de enfriamiento salta a unos −4 K/s. En esta corrida el colapso ocurre en ΔT ≈ 90 K, más arriba que en la curva promedio (≈ 39 K), lo que muestra cuánto varían las corridas entre sí.
+![Flujo de calor en función de ΔT: corridas individuales y promedio, con los regímenes sombreados](figures/heat_flux_stages.png)
 
-### Curva de ebullición y regímenes
+Promediando las ocho corridas y graficando $\dot Q/A$ en función de $\Delta T$ se obtiene la curva de ebullición. Leída de derecha a izquierda, que es el orden en que pasan las cosas a medida que el cilindro se enfría:
 
-![Flujo de calor vs ΔT: corridas individuales y promedio con los regímenes sombreados](figures/heat_flux_stages.png)
+- Por encima de unos 40 K el cilindro está en ebullición en película. La capa de gas lo cubre y el flujo de calor baja de a poco.
+- En $\Delta T \approx 39\ \mathrm{K}$ el flujo de calor llega a su mínimo, unos $3 \times 10^3\ \mathrm{W/m^2}$. Es el punto de Leidenfrost, donde la capa se vuelve inestable.
+- Entre 39 y 21 K la capa se rompe y el líquido empieza a tocar el cobre. El flujo de calor sube rápido y llega a un máximo de unos $1.1 \times 10^4\ \mathrm{W/m^2}$ en $\Delta T \approx 21\ \mathrm{K}$.
+- Más abajo viene la ebullición nucleada, con burbujas que se forman sobre la superficie, y por último convección, hasta que el cilindro llega a la temperatura del baño.
 
-Siguiendo el enfriamiento (de derecha a izquierda en el gráfico):
+### Film plástico
 
-| Régimen | ΔT aprox. | Qué pasa |
-|---|---|---|
-| Ebullición en película | ≳ 40 K | Una película de vapor continua rodea al cilindro y lo aísla. El flujo de calor baja lentamente a medida que se enfría. |
-| Punto de Leidenfrost | ≈ 39 K | Mínimo del flujo de calor; la película de vapor se vuelve inestable. |
-| Ebullición de transición | 21–39 K | La película se rompe y el líquido empieza a tocar la superficie; el flujo de calor sube rápido. |
-| Máximo del flujo de calor | ≈ 21 K | Máxima extracción de calor. |
-| Ebullición nucleada | unos pocos K – 21 K | Se forman burbujas en la superficie; el flujo de calor baja a medida que baja ΔT. |
-| Convección natural | ≲ unos pocos K | Sin burbujas; el cilindro se acerca a la temperatura del baño. |
+La figura del principio compara las tres superficies. Con una capa de film desaparece el mínimo: entre 30 y 100 K el flujo de calor es de 5 a 6 veces mayor que con el cobre natural, y el máximo se corre hasta unos 65 K. Con tres capas el efecto va en el mismo sentido, pero es de un factor 2 aproximadamente. El cobre natural transfiere más calor solo por debajo de unos 15 K.
 
-### Efecto de la superficie
+Nuestra explicación es que el plástico conduce mal el calor, así que su cara exterior queda mucho más fría que el cobre que tiene abajo. Esa cara fría no puede sostener una capa de gas, el líquido la moja antes y la ebullición se vuelve eficiente cuando el cobre todavía está caliente.
 
-![Flujo de calor vs ΔT para las tres condiciones de superficie (figura original)](figures/surface_film_comparison.png)
+## Revisión del proyecto en 2026
 
-Con una capa de film (azul) desaparece el mínimo de la superficie natural. El flujo de calor entre 30 y 100 K es 5 a 6 veces mayor y el máximo se corre a ΔT ≈ 65 K. Con tres capas (rojo) el efecto es más débil (unas 2 veces), pero en el mismo sentido. Por debajo de ΔT ≈ 15 K, la superficie natural transfiere más calor.
+Los datos crudos se perdieron, así que digitalicé las curvas de las figuras del informe ([`tools/digitize.py`](tools/digitize.py), resultados en [`data/digitized`](data/digitized)). Todos los números de esta página salen de esas curvas, con la precisión que permiten las imágenes.
 
-La interpretación: el plástico conduce mal el calor, así que su superficie exterior está mucho más fría que el cobre. Esa superficie más fría no puede sostener la película de vapor, entonces el líquido la moja antes y la ebullición se vuelve eficiente cuando el cobre todavía está caliente.
+Al revisar los datos, dos conclusiones del informe original no se sostuvieron. Habíamos atribuido el extremo de temperatura alta de la curva a la radiación térmica, pero incluso un cuerpo negro ideal a 300 K frente al baño emite como mucho $\sigma (T^4 - T_{sat}^4) \approx 460\ \mathrm{W/m^2}$, alrededor del 3 % de lo que medimos; esa parte es simplemente ebullición en película. También habíamos escrito que el film *reducía* el flujo de calor, cuando nuestra propia figura muestra lo contrario. Además, las temperaturas de cada régimen ahora salen de la curva promedio y no del texto original. El [informe revisado](report/informe.pdf) incluye estas correcciones.
 
-## Simulación: modelo vs. mediciones
+### Un modelo para comparar
 
-El notebook [`notebooks/simulation.ipynb`](notebooks/simulation.ipynb) arma la curva de ebullición del nitrógeno líquido con correlaciones estándar: Rohsenow (ebullición nucleada), Zuber (máximo y mínimo del flujo de calor), Bromley (ebullición en película) y radiación. Las propiedades del nitrógeno salen de CoolProp. El modelo está en [`src/cooling_model.py`](src/cooling_model.py) y tiene tests en [`tests/`](tests/). El notebook y las figuras nuevas están en inglés.
-
-**Curva de ebullición.** En la ebullición en película (ΔT ≳ 100 K), modelo y medición coinciden dentro de un factor ~1,5, sin parámetros ajustados. A ΔT más bajos no coinciden: el máximo medido del flujo de calor es unas 15 veces menor que el predicho, 1,6 × 10⁵ W/m².
+Escribí un modelo ([`src/cooling_model.py`](src/cooling_model.py), con [tests](tests/)) que arma la curva de ebullición del nitrógeno líquido con correlaciones estándar (Rohsenow para la ebullición nucleada, Zuber para el flujo de calor máximo y mínimo, Bromley para la ebullición en película), toma las propiedades del nitrógeno de CoolProp e integra el enfriamiento del cilindro. El análisis completo está en [`notebooks/simulation.ipynb`](notebooks/simulation.ipynb), en inglés.
 
 ![Curva de ebullición: correlaciones vs. medición](figures/model_vs_measured_boiling_curve.png)
 
-**Curva de enfriamiento.** Integrando el enfriamiento del cilindro, el modelo reproduce la parte de ebullición en película de una corrida medida (los dos llegan a 200 K en ≈ 70 s y a 170 K en ≈ 100–110 s). La masa térmica por unidad de área, que el informe no da, se infirió de los datos.
+En la ebullición en película, modelo y medición coinciden dentro de un factor 1.5 sin ajustar nada. El informe no da el diámetro del cilindro, así que la banda gris cubre de 1 a 4 cm. A $\Delta T$ más bajos dejan de coincidir: el máximo medido es unas 15 veces menor que el predicho, $1.6 \times 10^5\ \mathrm{W/m^2}$.
 
 ![Curva de enfriamiento: modelo vs. una corrida medida](figures/model_vs_measured_cooling.png)
 
-**Por qué el máximo medido es tan bajo.** Si se aplica el análisis original (suavizado con promedio móvil y después derivada) a la curva de enfriamiento *simulada*, se ve el efecto. Una ventana de 10 s baja unas 4 veces el máximo recuperado y lo corre de ΔT ≈ 9 K a ≈ 35 K. El suavizado explica una parte de la diferencia. El tiempo de respuesta de la termocupla y los gradientes de temperatura dentro del cilindro probablemente explican el resto, pero no se cuantificaron. Lección práctica: para captar eventos rápidos, medir con alta frecuencia y usar una ventana de suavizado más corta que el evento.
+El enfriamiento simulado sigue a la corrida medida durante la ebullición en película: los dos llegan a 200 K a los 70 s y a 170 K entre los 100 y los 110 s, aproximadamente. Como el informe tampoco da la masa del cilindro, estimé $n/A$ a partir de los datos.
 
 ![Efecto del suavizado sobre el flujo de calor recuperado](figures/smoothing_effect.png)
 
-**Por qué el recubrimiento acelera el enfriamiento.** Si la superficie recubierta se mantiene mojada y el recubrimiento funciona como una resistencia térmica en serie, una sola resistencia ajustada (R ≈ 2,1 × 10⁻³ m²K/W) reproduce la curva de una capa entre ΔT ≈ 1 y 55 K, dentro del ~20 %. Ese valor es mucho mayor que el del film plástico solo, lo que sugiere que domina el gas atrapado entre el film y el cobre. Es una interpretación, no una medición. El modelo no describe la vuelta a la ebullición en película por encima de ≈ 65 K.
+El máximo bajo resultó ser en parte culpa nuestra. Apliqué nuestro análisis original (promedio móvil y después derivada) a la curva simulada, donde el flujo de calor real se conoce. Con una ventana de 10 s, el máximo recuperado sale unas 4 veces más bajo y se corre de 9 K a 35 K, porque la transición dura apenas un par de segundos y una ventana ancha la desparrama. Eso no explica todo el factor 15. El tiempo de respuesta de la termocupla y las diferencias de temperatura dentro del cilindro probablemente expliquen el resto, pero sin los datos crudos no lo puedo comprobar. Para la próxima: medir más rápido y suavizar menos.
 
 ![Superficies recubiertas: modelo con una resistencia térmica en serie](figures/coating_model.png)
 
-## Qué hay de nuevo en este repositorio
-
-Los datos crudos originales no se conservaron. Para este repositorio:
-
-- **Digitalicé** las curvas de las figuras del informe ([`tools/digitize.py`](tools/digitize.py)) y las guardé en [`data/digitized/`](data/digitized/). Cada archivo indica que proviene de una figura; la precisión está limitada por la imagen.
-- **Revisé la física** con esos datos y corregí dos interpretaciones del informe original:
-  - El informe atribuía la etapa de ΔT alto a la **radiación**. Una estimación de cuerpo negro muestra que la radiación es como mucho ~3 % del flujo medido, así que esa etapa forma parte de la ebullición en película.
-  - El informe concluía que el recubrimiento **disminuía** el flujo de calor. Su propia figura muestra lo contrario en el rango de Leidenfrost: el recubrimiento lo aumenta entre 2 y 6 veces.
-  - Las temperaturas de cada etapa ahora salen de la curva promedio (punto de Leidenfrost ≈ 39 K) y no de los valores del texto original.
-- **Armé una simulación** de la curva de ebullición y del enfriamiento, la comparé con las mediciones y la usé para explicar el máximo bajo y el efecto del recubrimiento (ver [Simulación](#simulación-modelo-vs-mediciones)).
-- **Rehice las figuras principales en inglés** a partir de los datos digitalizados.
-- **Revisé el informe** con estas correcciones: [`report/informe.pdf`](report/informe.pdf) (con resumen en inglés).
-
-## Habilidades que demuestra
-
-- **Trabajo experimental:** manejo de líquidos criogénicos, termometría con termocupla y junta de referencia, adquisición de datos, repetición de corridas para promediar la variabilidad.
-- **Análisis de datos:** suavizado y derivación numérica de señales ruidosas, modelado físico (capacidad calorífica de Einstein), análisis en escala log–log, promedio entre corridas, recuperación de datos digitalizando figuras.
-- **Modelado y simulación:** armar un modelo con correlaciones de ingeniería, integrar ecuaciones diferenciales (SciPy), ajustar un parámetro, validar contra datos y usar el modelo para diagnosticar un artefacto de la medición.
-- **Buenas prácticas de software:** módulo de Python reutilizable, tests unitarios (pytest), notebook reproducible, control de versiones.
-- **Diseño experimental:** cambiar una sola variable por vez (la condición de la superficie) para poner a prueba una hipótesis.
-- **Revisión crítica:** volver sobre mis propias conclusiones, contrastarlas con los datos y corregirlas de forma explícita.
-- **Comunicación y trabajo en equipo:** proyecto de dos personas, informe técnico en LaTeX, documentación para un público no especializado.
-
-## Estructura del repositorio
-
-```
-├── README.md / README.es.md
-├── report/        informe revisado (LaTeX + PDF, en español con resumen en inglés)
-├── figures/       figuras nuevas (en inglés) y figuras del informe original (en español)
-├── data/digitized curvas extraídas de las figuras (CSV)
-├── tools/         digitize.py, el script de extracción
-├── src/           cooling_model.py: curva de ebullición y simulación del enfriamiento
-├── notebooks/     simulation.ipynb: modelo vs. mediciones
-└── tests/         tests unitarios (python -m pytest)
-```
+Para el film supuse que la superficie recubierta se mantiene mojada y que el plástico agrega una resistencia térmica $R_c$ en serie con la ebullición, de modo que $\Delta T_{Cu} = \Delta T_s + R_c\ q(\Delta T_s)$, donde $\Delta T_s$ es la diferencia de temperatura en la cara exterior. Un único valor ajustado, $R_c \approx 2.1 \times 10^{-3}\ \mathrm{m^2 K/W}$, reproduce la curva de una capa entre 1 y 55 K dentro del 20 %. Es mucho más de lo que daría una lámina de plástico fina sola, así que probablemente la mayor parte venga del gas atrapado entre el film y el cobre. Con tres capas el ajuste es peor (alrededor del 50 %), y el modelo no reproduce la vuelta a la ebullición en película por encima de 65 K.
 
 ## Limitaciones
 
-- No hay datos crudos; todos los números de este repositorio salen de curvas digitalizadas de las figuras.
-- El área del cilindro es la informada en 2024; no se pudieron volver a medir sus dimensiones.
-- El modelo de capacidad concentrada supone temperatura uniforme dentro del cilindro. Es razonable para el cobre, pero menos preciso durante el enfriamiento más rápido.
-- Los valores del flujo de calor dependen del suavizado aplicado antes de derivar (se cuantifica en la simulación).
-- Parámetros del modelo que no se midieron: diámetro del cilindro (se exploró entre 1 y 4 cm), constante de Rohsenow C_sf = 0,013 y emisividad 0,1.
+- No hay datos crudos; todo sale de figuras digitalizadas.
+- El área superficial es la de 2024; no se pudo volver a medir el cilindro.
+- La suposición de temperatura uniforme es más débil durante la parte más rápida del enfriamiento.
+- El modelo usa valores que nunca medimos: el diámetro (se exploró entre 1 y 4 cm), la constante de Rohsenow $C_{sf} = 0.013$ y una emisividad de 0.1.
 
 ## Referencias
 
 1. F. L. Curzon, *The Leidenfrost phenomenon*, Am. J. Phys. **46**, 825 (1978).
 2. T. W. Listerman, T. A. Boshinski y L. F. Knese, *Cooling by immersion in liquid nitrogen*, Am. J. Phys. **54**, 554 (1986).
 3. M. W. Zemansky y R. H. Dittman, *Heat and Thermodynamics*, 6.ª ed., McGraw-Hill (1981).
-4. F. P. Incropera, D. P. DeWitt, T. L. Bergman y A. S. Lavine, *Fundamentals of Heat and Mass Transfer*, Wiley, cap. 10 (correlaciones de ebullición).
+4. F. P. Incropera, D. P. DeWitt, T. L. Bergman y A. S. Lavine, *Fundamentals of Heat and Mass Transfer*, Wiley, cap. 10.
 5. I. H. Bell, J. Wronski, S. Quoilin y V. Lemort, *Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp*, Ind. Eng. Chem. Res. **53**, 2498 (2014).
 
-## Autor y licencia
+---
 
-Santino Viviani · [LinkedIn](https://www.linkedin.com/in/santino-viviani-33233a379/) · [GitHub](https://github.com/santinoviviani)
+Santino Viviani · [LinkedIn](https://www.linkedin.com/in/santino-viviani-33233a379/)
 
-La reorganización del código y la documentación de este repositorio se prepararon con ayuda de un asistente de IA (Claude) y fueron revisadas por mí.
-
-Código: licencia MIT. Textos y figuras: CC BY 4.0.
+Reorganicé el código y escribí esta documentación con ayuda de un asistente de IA (Claude), y revisé todo. Código bajo licencia MIT; textos, figuras y datos bajo CC BY 4.0.
