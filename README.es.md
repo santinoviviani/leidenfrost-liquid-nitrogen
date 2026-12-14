@@ -94,4 +94,4 @@ Para el film supuse que la superficie recubierta se mantiene mojada y que el pl�
 
 Santino Viviani · [LinkedIn](https://www.linkedin.com/in/santino-viviani-33233a379/)
 
-Reorganicé el código y escribí esta documentación con ayuda de un asistente de IA (Claude), y revisé todo. Código bajo licencia MIT; textos, figuras y datos bajo CC BY 4.0.
+
