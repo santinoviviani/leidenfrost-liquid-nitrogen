@@ -1,0 +1,7 @@
+numpy>=2.0
+scipy>=1.11
+matplotlib>=3.8
+CoolProp>=6.6
+pillow>=10.0        # tools/digitize.py
+jupyter             # notebooks/simulation.ipynb
+pytest              # tests/

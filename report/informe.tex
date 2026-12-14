@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hang,small,labelfont=bf,up]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\graphicspath{{../figures/}}
+\linespread{1.05}
+
+\title{\textbf{Efecto Leidenfrost en el enfriamiento de cobre en nitrógeno líquido}}
+\author{Santino Viviani y Lucas Virzi\\[1mm]
+\small Laboratorio 4 --- Licenciatura en Ciencias Físicas, FCEN, Universidad de Buenos Aires}
+\date{Septiembre de 2024 \quad\textbullet\quad versión revisada, diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Se estudió experimentalmente el enfriamiento de un cilindro macizo de cobre sumergido en nitrógeno líquido. A partir de la temperatura del cilindro en función del tiempo se calculó el flujo de calor por unidad de área en función de la diferencia de temperatura con el baño, $\Delta T = T - T_\text{sat}$, y se identificaron los regímenes de transferencia de calor: ebullición en película (régimen de Leidenfrost), ebullición de transición, ebullición nucleada y convección natural. En el promedio de ocho corridas, el punto de Leidenfrost se ubica en $\Delta T \approx \SI{39}{K}$ y el máximo del flujo de calor en $\Delta T \approx \SI{21}{K}$. Al cubrir la superficie con film plástico desaparece el mínimo asociado a la película de vapor y el flujo de calor entre 30 y \SI{100}{K} aumenta entre 2 y 6 veces: el recubrimiento acelera el enfriamiento. Los resultados muestran que el estado de la superficie controla la estabilidad de la película de vapor.
+\end{abstract}
+
+\paragraph{Abstract (English).} We measured how a solid copper cylinder cools in liquid nitrogen and computed the surface heat flux from its cooling rate. The resulting boiling curve shows film boiling (the Leidenfrost regime), transition and nucleate boiling, and natural convection. Averaged over eight runs, the Leidenfrost point is at $\Delta T \approx \SI{39}{K}$ and the peak heat flux at $\Delta T \approx \SI{21}{K}$. Covering the surface with plastic film removes the vapour-film minimum and raises the heat flux 2--6 times between 30 and \SI{100}{K}: the coating speeds up cooling.
+
+\paragraph{Nota sobre esta versión.} Este informe es una revisión, hecha en 2026, del informe original de 2024. Los datos crudos no se conservaron; las cifras citadas se leyeron de las curvas digitalizadas de las figuras originales. Respecto del original se corrigieron tres puntos: (i) la etapa de $\Delta T$ alto se atribuía a la radiación, que resulta despreciable (sección~\ref{sec:radiacion}); (ii) se concluía que el film plástico disminuía el flujo de calor, mientras que las propias mediciones muestran que lo aumenta en el rango de Leidenfrost (sección~\ref{sec:film}); (iii) las temperaturas de cada régimen ahora se toman de la curva promedio. La sección~\ref{sec:modelo} resume un modelo agregado en 2026.
+
+\section{Introducción}
+
+Cuando un sólido a una temperatura muy superior a la de ebullición de un líquido se sumerge en él, puede formarse una capa de vapor que lo rodea y lo aísla térmicamente: es el efecto Leidenfrost~\cite{curzon1978}. En un enfriamiento, como el de un objeto a temperatura ambiente sumergido en nitrógeno líquido a \SI{77}{K}, la transferencia de calor recorre los siguientes regímenes:
+
+\begin{enumerate}
+  \item \textbf{Ebullición en película.} Una capa de vapor continua envuelve al sólido. Como el vapor conduce mal el calor, el enfriamiento es lento. Es el régimen de Leidenfrost.
+  \item \textbf{Punto de Leidenfrost.} Al bajar la temperatura, la película se vuelve inestable; el flujo de calor pasa por un mínimo.
+  \item \textbf{Ebullición de transición.} La película se rompe y el líquido empieza a mojar la superficie; el flujo de calor aumenta rápidamente hasta un máximo.
+  \item \textbf{Ebullición nucleada.} Se forman burbujas en la superficie; el flujo de calor disminuye a medida que baja la diferencia de temperatura.
+  \item \textbf{Convección natural.} Sin burbujas, el calor se transfiere por el movimiento del líquido.
+\end{enumerate}
+
+En la curva clásica de ebullición~\cite{curzon1978} estas etapas se numeran de I (convección natural) a VI; en un enfriamiento se recorren en orden inverso.
+
+El flujo de calor desde el sólido al líquido puede obtenerse de la variación temporal de su temperatura, suponiendo que el sólido tiene temperatura uniforme (modelo de capacidad concentrada, razonable para el cobre por su alta conductividad térmica):
+\begin{equation}
+  \frac{\dot Q}{A} = -\frac{n\,C_p(T)}{A}\,\frac{dT}{dt},
+  \label{eq:flujo}
+\end{equation}
+donde $n$ es el número de moles del sólido, $A$ su área superficial y $C_p(T)$ su calor específico molar.
+
+Para el cobre entre 77 y \SI{300}{K}, $C_p$ se aproximó con un modelo de Einstein~\cite{zemansky1981} con una temperatura de Einstein que depende de $T$:
+\begin{equation}
+  C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2 \frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},
+  \qquad \Theta_E = a\,\Theta_D + b\,T + c,
+  \label{eq:cp}
+\end{equation}
+con $\Theta_D = \SI{315}{K}$ (temperatura de Debye del cobre), $a = 0{,}77$, $b = 0{,}26$ y $c = \SI{9,17}{K}$.
+
+El objetivo fue reconstruir la curva de ebullición del sistema cobre--nitrógeno líquido, identificar sus regímenes y estudiar cómo cambia al modificar la superficie con film plástico.
+
+\section{Desarrollo experimental}
+
+Se utilizó un cilindro macizo de cobre de área superficial total $A = (0{,}038 \pm 0{,}001)\,\si{m^2}$, suspendido de un hilo para sumergirlo en nitrógeno líquido (figura~\ref{fig:montaje}), siguiendo el procedimiento de~\cite{listerman1986}.
+
+La temperatura se midió con una termocupla tipo K fijada al cilindro, con la junta de referencia en un baño de agua y hielo a \SI{273}{K}. El voltaje de la termocupla, del orden de los milivolts, se registró en función del tiempo con un multímetro digital Agilent conectado a una PC, durante \SI{180}{s} por corrida, y se convirtió a temperatura con el polinomio de calibración de la termocupla.
+
+Se realizaron ocho corridas con la superficie de cobre natural. Luego se recubrió el cilindro con film plástico y se hicieron dos corridas más: una con una capa y otra con tres capas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{setup_diagram.png}
+  \caption{Esquema del montaje. El cilindro de cobre (Cu) cuelga de un hilo dentro del nitrógeno líquido. La termocupla une el cilindro con la junta de referencia en agua con hielo; el multímetro registra el voltaje y lo envía a la PC.}
+  \label{fig:montaje}
+\end{figure}
+
+\section{Resultados y discusión}
+
+\subsection{Curva de enfriamiento}
+
+Para cada corrida se calculó $T(t)$ y su derivada. Antes de derivar se suavizó $T(t)$ con un promedio móvil, para que la derivada numérica no quedara dominada por el ruido. La figura~\ref{fig:Tt} muestra una corrida: mientras el cilindro está cubierto por la película de vapor se enfría lentamente (unos $-0{,}7$\,K/s) y, cuando la película colapsa, la velocidad de enfriamiento salta a unos $-4$\,K/s. En esta corrida el colapso ocurre en $\Delta T \approx \SI{90}{K}$, por encima del valor de la curva promedio, lo que muestra la variabilidad entre corridas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{temperature_and_derivative.png}
+  \caption{Temperatura $T(t)$ (azul) y su derivada $dT/dt$ (rojo) durante el enfriamiento de una corrida. El pico de la derivada corresponde al colapso de la película de vapor.}
+  \label{fig:Tt}
+\end{figure}
+
+\subsection{Curva de ebullición y regímenes}
+
+Con las ecuaciones~\eqref{eq:flujo} y~\eqref{eq:cp} se calculó el flujo de calor en función de $\Delta T$ para cada corrida y su promedio (figura~\ref{fig:etapas}). Siguiendo el enfriamiento (de derecha a izquierda en el gráfico) se identifican:
+
+\begin{itemize}
+  \item \textbf{Ebullición en película} ($\Delta T \gtrsim \SI{40}{K}$): el flujo de calor disminuye lentamente a medida que el cilindro se enfría.
+  \item \textbf{Punto de Leidenfrost} ($\Delta T \approx \SI{39}{K}$): mínimo del flujo de calor, $q \approx \SI{3e3}{W/m^2}$.
+  \item \textbf{Ebullición de transición} (21--\SI{39}{K}): el flujo de calor aumenta rápidamente.
+  \item \textbf{Máximo del flujo de calor} ($\Delta T \approx \SI{21}{K}$): $q \approx \SI{1,1e4}{W/m^2}$.
+  \item \textbf{Ebullición nucleada y convección natural} ($\Delta T \lesssim \SI{21}{K}$): el flujo de calor disminuye hasta que el cilindro alcanza la temperatura del baño.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{heat_flux_stages.png}
+  \caption{Flujo de calor $\dot Q/A$ en función de $\Delta T = T - T_\text{sat}$. Izquierda: las ocho corridas con superficie natural. Derecha: promedio, con las regiones de cada régimen sombreadas.}
+  \label{fig:etapas}
+\end{figure}
+
+La secuencia de regímenes coincide cualitativamente con la curva de ebullición clásica~\cite{curzon1978}. Como los medios difieren, la comparación se centra en la presencia y el orden de los regímenes y no en los valores numéricos.
+
+\subsection{La radiación es despreciable}
+\label{sec:radiacion}
+
+El informe original atribuía la etapa de $\Delta T$ más alto a la radiación térmica. Sin embargo, incluso un cuerpo negro ideal a \SI{300}{K} frente a un entorno a \SI{77}{K} emite como máximo $\sigma(T^4 - T_\text{sat}^4) \approx \SI{460}{W/m^2}$, alrededor del 3\,\% del flujo medido al comienzo del enfriamiento ($\sim\SI{1,6e4}{W/m^2}$); el cobre, con emisividad mucho menor que 1, emite todavía menos. Esa etapa corresponde entonces a la ebullición en película, en la que el flujo de calor crece con $\Delta T$.
+
+\subsection{Efecto de la superficie}
+\label{sec:film}
+
+La figura~\ref{fig:film} compara la superficie natural con las superficies recubiertas. Con una capa de film desaparece el mínimo de la superficie natural, el flujo de calor entre 30 y \SI{100}{K} es 5 a 6 veces mayor y el máximo se corre a $\Delta T \approx \SI{65}{K}$. Con tres capas el efecto es más débil (unas 2 veces), pero en el mismo sentido. Por debajo de $\Delta T \approx \SI{15}{K}$ la superficie natural transfiere más calor.
+
+La interpretación es que el plástico conduce mal el calor, de modo que su superficie exterior está mucho más fría que el cobre. Esa superficie fría no puede sostener la película de vapor: el líquido la moja antes y la ebullición se vuelve eficiente mientras el cobre todavía está caliente. El recubrimiento, entonces, \emph{acelera} el enfriamiento en el rango de Leidenfrost, en contra de lo que concluía la versión original de este informe.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{surface_film_comparison.png}
+  \caption{Flujo de calor en función de $\Delta T$. Negro: promedio con superficie natural. Azul (Film 1): una capa de film plástico. Rojo (Film 2): tres capas.}
+  \label{fig:film}
+\end{figure}
+
+\section{Análisis complementario: modelo de ebullición (2026)}
+\label{sec:modelo}
+
+Se construyó la curva de ebullición del nitrógeno líquido con correlaciones estándar~\cite{incropera}: Rohsenow para la ebullición nucleada, Zuber para el máximo y el mínimo del flujo de calor y Bromley para la ebullición en película, con propiedades del nitrógeno obtenidas de CoolProp~\cite{coolprop}. El código y el análisis completo están en el repositorio (\nolinkurl{src/cooling_model.py} y \nolinkurl{notebooks/simulation.ipynb}). Las figuras de esta sección están en inglés.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{model_vs_measured_boiling_curve.png}
+  \caption{Curva de ebullición del modelo (negro) y medida (azul). La banda gris corresponde a diámetros del cilindro entre 1 y \SI{4}{cm}.}
+  \label{fig:modelo}
+\end{figure}
+
+\begin{itemize}
+  \item En la ebullición en película ($\Delta T \gtrsim \SI{100}{K}$) el modelo coincide con la medición dentro de un factor $\sim 1{,}5$, sin parámetros ajustados (figura~\ref{fig:modelo}).
+  \item El máximo medido es unas 15 veces menor que el predicho ($\SI{1,6e5}{W/m^2}$). Al aplicar el mismo suavizado del análisis a un $T(t)$ simulado, una ventana de \SI{10}{s} baja el máximo recuperado unas 4 veces y lo corre a $\Delta T$ mayores. El suavizado explica parte de la diferencia; el resto probablemente se deba al tiempo de respuesta de la termocupla y a gradientes de temperatura dentro del cilindro, que no se cuantificaron.
+  \item El efecto del film se reproduce suponiendo que la superficie recubierta permanece mojada y que el recubrimiento agrega una resistencia térmica en serie. Para una capa, $R_c \approx \SI{2e-3}{m^2K/W}$ ajusta la curva entre 1 y \SI{55}{K} dentro del 20\,\%. Ese valor sugiere que domina el gas atrapado entre el film y el cobre (interpretación, no medición).
+\end{itemize}
+
+\section{Conclusiones}
+
+Se reconstruyó la curva de ebullición del sistema cobre--nitrógeno líquido a partir de la curva de enfriamiento y se identificaron sus regímenes, con el punto de Leidenfrost en $\Delta T \approx \SI{39}{K}$ y el máximo del flujo de calor en $\Delta T \approx \SI{21}{K}$. La radiación es despreciable en todo el rango. Recubrir la superficie con film plástico elimina la película de vapor estable y aumenta el flujo de calor entre 2 y 6 veces en el rango de Leidenfrost, es decir, acelera el enfriamiento: el estado de la superficie controla el fenómeno. Un modelo basado en correlaciones de la literatura reproduce la ebullición en película y muestra que, para medir correctamente el máximo del flujo de calor, hace falta adquirir datos rápido y suavizar con ventanas más cortas que la transición.
+
+\begin{thebibliography}{9}
+\bibitem{curzon1978} F. L. Curzon, \emph{The Leidenfrost phenomenon}, Am. J. Phys. \textbf{46}, 825 (1978).
+\bibitem{listerman1986} T. W. Listerman, T. A. Boshinski y L. F. Knese, \emph{Cooling by immersion in liquid nitrogen}, Am. J. Phys. \textbf{54}, 554 (1986).
+\bibitem{zemansky1981} M. W. Zemansky y R. H. Dittman, \emph{Heat and Thermodynamics}, 6.ª ed., McGraw-Hill (1981).
+\bibitem{incropera} F. P. Incropera, D. P. DeWitt, T. L. Bergman y A. S. Lavine, \emph{Fundamentals of Heat and Mass Transfer}, Wiley, cap. 10.
+\bibitem{coolprop} I. H. Bell, J. Wronski, S. Quoilin y V. Lemort, Ind. Eng. Chem. Res. \textbf{53}, 2498 (2014).
+\end{thebibliography}
+
+\end{document}
