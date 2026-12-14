@@ -45,11 +45,11 @@ Whenever a hot part touches a much colder liquid, a vapour film can form and ins
 2. Smoothing of T(t) with a moving-average filter, so the numerical derivative dT/dt is not dominated by noise.
 3. Heat flux per unit area, assuming the cylinder is at a uniform temperature (lumped-capacitance model):
 
-$$\frac{\dot Q}{A} = -\frac{n\,C_p(T)}{A}\,\frac{dT}{dt}$$
+$$\frac{\dot Q}{A} = -\frac{n C_p(T)}{A} \frac{dT}{dt}$$
 
 4. Heat capacity of copper from an Einstein model with a temperature-dependent Einstein temperature, fitted to experimental data for copper between 77 and 300 K:
 
-$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},\qquad \Theta_E = a\,\Theta_D + bT + c$$
+$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},\qquad \Theta_E = a \Theta_D + bT + c$$
 
 with Θ_D = 315 K, a = 0.77, b = 0.26 and c = 9.17 K.
 

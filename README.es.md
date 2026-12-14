@@ -45,11 +45,11 @@ Cada vez que una pieza caliente entra en contacto con un líquido mucho más fr�
 2. Suavizado de T(t) con un filtro de promedio móvil, para que la derivada numérica dT/dt no quede dominada por el ruido.
 3. Flujo de calor por unidad de área, suponiendo que el cilindro tiene temperatura uniforme (modelo de capacidad concentrada):
 
-$$\frac{\dot Q}{A} = -\frac{n\,C_p(T)}{A}\,\frac{dT}{dt}$$
+$$\frac{\dot Q}{A} = -\frac{n C_p(T)}{A} \frac{dT}{dt}$$
 
 4. Capacidad calorífica del cobre con un modelo de Einstein cuya temperatura de Einstein depende de T, ajustado a datos experimentales del cobre entre 77 y 300 K:
 
-$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},\qquad \Theta_E = a\,\Theta_D + bT + c$$
+$$C_p \simeq 3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},\qquad \Theta_E = a \Theta_D + bT + c$$
 
 con Θ_D = 315 K, a = 0,77, b = 0,26 y c = 9,17 K.
 
